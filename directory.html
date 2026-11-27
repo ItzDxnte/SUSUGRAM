@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4efe4">
+  <title>SUSUGRAM — Directory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="directory.css">
+  <script type="module" src="firebase-db.js"></script>
+  <script src="directory.js" defer></script>
+</head>
+
+<body>
+  <header class="directory-header">
+    <a class="brand" href="feed.html" aria-label="SUSUGRAM home">
+      <span class="brand-seal">SU</span>
+      <span class="brand-wordmark"><strong>SUSUGRAM</strong><small>SEOUL UNIVERSITY</small></span>
+    </a>
+    <div class="header-actions">
+      <a class="icon-link" href="inbox.html" aria-label="Open Inbox" title="Inbox">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z"/><path d="m3 7 9 7 9-7"/></svg>
+      </a>
+      <a class="icon-link" href="profile.html" aria-label="Open Profile" title="Profile">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 3-8 8-8s8 3 8 8"/></svg>
+      </a>
+      <a class="menu-link" href="feed.html" aria-label="Back to home">
+        <span></span><span></span>
+      </a>
+    </div>
+  </header>
+
+  <main class="directory-main">
+    <section class="directory-intro">
+      <p class="script-kicker">Find your place</p>
+      <p class="eyebrow">SEOUL UNIVERSITY · DIRECTORY RECORDS</p>
+      <h1>Find Your Character</h1>
+      <p class="tagline">Choose a character to play, so in SUSU you slay.</p>
+      <p class="intro-copy">Explore the available roles, check existing vacancies, and choose the character you'd like to bring to campus.</p>
+    </section>
+
+    <section class="directory-controls" aria-label="Search and filter directory">
+      <label class="search-box" for="directorySearch">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+        <input id="directorySearch" type="search" placeholder="Search a group or character..." autocomplete="off">
+        <button id="clearSearch" class="clear-search hidden" type="button" aria-label="Clear search">×</button>
+      </label>
+      <div class="filter-wrap">
+        <button class="filter-button" id="filterToggle" type="button" aria-expanded="false" aria-controls="filterMenu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/><circle cx="8" cy="7" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="12" cy="17" r="2"/></svg>
+          <span>Filter</span><span class="filter-chevron">⌄</span>
+        </button>
+        <div class="filter-menu hidden" id="filterMenu">
+          <p class="filter-menu-title">BROWSE BY TYPE</p>
+          <button type="button" class="filter-option active" data-filter="all">All categories <span>All records</span></button>
+          <button type="button" class="filter-option" data-filter="kpop">K-Pop Groups <span>Group records</span></button>
+          <button type="button" class="filter-option" data-filter="fictional">Fictional Characters <span>Character records</span></button>
+          <button type="button" class="filter-option" data-filter="soloists">K-Soloists <span>Solo artists</span></button>
+          <button type="button" class="filter-option" data-filter="thai">Thai Celebrities <span>Thai records</span></button>
+          <button type="button" class="filter-option" data-filter="worldwide">Worldwide Celebrities <span>Public figures</span></button>
+          <button type="button" class="filter-option" data-filter="custom">Custom Character <span>Two custom-entry forms</span></button>
+        </div>
+      </div>
+    </section>
+
+    <div class="results-line">
+      <p id="resultsLabel" aria-live="polite">All directory records</p>
+      <button id="resetFilters" class="reset-button" type="button">Reset filters</button>
+    </div>
+
+    <aside class="directory-note" id="takenNote">
+      <span class="note-mark" aria-hidden="true">i</span>
+      <p><strong>A note from Administration</strong><br>The names shown with a filled marker are already occupied. For these groups and categories, you may enter another character that isn't listed as taken. All other unmarked roles shown in the available-role cards can be selected directly.</p>
+    </aside>
+
+    <section id="directoryCards" class="directory-columns" aria-label="Directory records"></section>
+
+    <section class="empty-state hidden" id="emptyState">
+      <span class="empty-crest">SU</span>
+      <h2>No records found</h2>
+      <p>Try another name or choose a different category.</p>
+      <button class="secondary-button" id="emptyReset" type="button">View all records</button>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <a href="feed.html" class="nav-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-7v-6h-4v6H3z"/></svg><span>Home</span></a>
+    <a href="directory.html" class="nav-item active" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Directory</span></a>
+    <a href="application.html" class="nav-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/></svg><span>Application</span></a>
+    <a href="inbox.html" class="nav-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z"/><path d="m3 7 9 7 9-7"/></svg><span>Inbox</span></a>
+    <a href="profile.html" class="nav-item"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 3-8 8-8s8 3 8 8"/></svg><span>Profile</span></a>
+  </nav>
+
+  <div class="modal-backdrop hidden" id="roleModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="role-modal">
+      <button class="modal-close" id="modalClose" type="button" aria-label="Close confirmation">×</button>
+      <div class="modal-crest" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 4 39 10v13c0 10-6 17-15 21C15 40 9 33 9 23V10z"/><path d="M24 11v25M17 20h14"/></svg></div>
+      <p class="modal-kicker">YOUR JOURNEY BEGINS WITH A CHOICE</p>
+      <h2 id="modalTitle">A character caught your eye?</h2>
+      <p class="modal-copy">You're about to apply for the following character at Seoul University.</p>
+      <div class="selected-record">
+        <span class="record-label">SELECTED CHARACTER</span>
+        <strong id="selectedRoleName">Suga</strong>
+        <span id="selectedRoleGroup">BTS · K-Pop Group</span>
+        <div class="selected-record-note"><span aria-hidden="true">i</span><p>Continuing will take you to the application form with your selected character filled in.</p></div>
+      </div>
+      <div class="modal-actions">
+        <button class="primary-button" id="continueApplication" type="button">Continue to Application <span aria-hidden="true">→</span></button>
+        <button class="secondary-button" id="cancelApplication" type="button">Go Back</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

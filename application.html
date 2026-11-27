@@ -1,0 +1,330 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f8f3eb">
+    <title>Application | SUSUGRAM</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+        <link rel="stylesheet" href="application.css">
+    <script type="module" src="firebase-db.js"></script>
+    <script src="application.js" defer></script>
+</head>
+
+<body>
+    <header class="app-header">
+        <a class="brand" href="index.html" aria-label="SUSUGRAM home">
+            <span class="brand-seal">SU</span>
+            <span>
+                <strong>SUSUGRAM</strong>
+                <small>SEOUL UNIVERSITY</small>
+            </span>
+        </a>
+        <a class="exit-link" href="feed.html">Exit application ↗</a>
+    </header>
+
+    <main class="page-shell">
+        <section class="intro-panel" id="guidancePanel">
+            <p class="eyebrow">OFFICE OF ADMISSIONS</p>
+            <h1 id="guideTitle">Your journey begins here.</h1>
+            <p class="intro-copy" id="guideCopy"></p>
+
+            <div class="guide-list" id="guideList"></div>
+
+            <label class="guide-ack">
+                <input type="checkbox" id="guideAcknowledged">
+                <span id="guideAckText">I have read and understood the information above.</span>
+            </label>
+
+            <p class="inline-error" id="guideError" role="status"></p>
+
+            <div class="action-row">
+                <a class="button button-quiet" href="feed.html">Return to Home</a>
+                <button class="button button-primary" id="guideProceed" disabled>
+                    Continue
+                </button>
+            </div>
+        </section>
+
+        <section class="welcome-panel hidden" id="applicationWelcome">
+            <div class="crest-large" aria-hidden="true">SU</div>
+            <p class="eyebrow">SEOUL UNIVERSITY · ADMISSIONS</p>
+            <h1 id="welcomeHeading">A place for your story.</h1>
+            <p id="welcomeCopy"></p>
+
+            <div class="shortcut-grid">
+                <a href="directory.html" class="shortcut">
+                    <span class="shortcut-icon" aria-hidden="true">⌕</span>
+                    <span><strong>Explore the Directory</strong><small>Review available roles</small></span>
+                    <span>↗</span>
+                </a>
+                <a href="profile.html" class="shortcut">
+                    <span class="shortcut-icon" aria-hidden="true">◇</span>
+                    <span><strong>Read the University Rules</strong><small>Visit your Profile page</small></span>
+                    <span>↗</span>
+                </a>
+            </div>
+
+            <button class="button button-primary button-wide" id="beginApplication">
+                Begin Application <span aria-hidden="true">→</span>
+            </button>
+            <button class="text-button" id="backToGuidance">Back to guidance</button>
+        </section>
+
+        <section class="form-panel hidden" id="formPanel">
+            <div class="form-topline">
+                <div>
+                    <p class="eyebrow">OFFICE OF ADMISSIONS</p>
+                    <h1 id="formHeading">Your application</h1>
+                </div>
+                <span class="step-counter" id="stepCounter">Section 1 of 4</span>
+            </div>
+
+            <div class="progress-track" aria-label="Application progress">
+                <div class="progress-bar" id="formProgress"></div>
+            </div>
+
+            <form id="applicationForm" novalidate>
+                <section class="form-section" data-section="0">
+                    <div class="section-heading">
+                        <span class="section-icon" aria-hidden="true">♙</span>
+                        <div>
+                            <p class="eyebrow">SECTION ONE</p>
+                            <h2>About You</h2>
+                            <p>A little introduction before we begin.</p>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="preferredName">1. What name would you like us to use? <span>*</span></label>
+                        <input id="preferredName" name="preferredName" required maxlength="60" placeholder="Your preferred name">
+                        <small>Your real name isn't required.</small>
+                    </div>
+
+                    <div class="field">
+                        <label>2. WhatsApp number <span>*</span></label>
+                        <div class="phone-row">
+                            <div class="country-picker">
+                                <input id="countrySearch" list="countryOptions" placeholder="Search country / +code" autocomplete="off" required>
+                                <datalist id="countryOptions">
+                                    <option value="India +91"></option>
+                                    <option value="United States +1"></option>
+                                    <option value="United Kingdom +44"></option>
+                                    <option value="South Korea +82"></option>
+                                    <option value="United Arab Emirates +971"></option>
+                                    <option value="Canada +1"></option>
+                                    <option value="Australia +61"></option>
+                                    <option value="Philippines +63"></option>
+                                    <option value="Indonesia +62"></option>
+                                    <option value="Malaysia +60"></option>
+                                    <option value="Singapore +65"></option>
+                                    <option value="Thailand +66"></option>
+                                    <option value="Japan +81"></option>
+                                    <option value="Pakistan +92"></option>
+                                    <option value="Bangladesh +880"></option>
+                                    <option value="Nepal +977"></option>
+                                    <option value="Sri Lanka +94"></option>
+                                    <option value="South Africa +27"></option>
+                                    <option value="New Zealand +64"></option>
+                                    <option value="Germany +49"></option>
+                                    <option value="France +33"></option>
+                                    <option value="Italy +39"></option>
+                                    <option value="Spain +34"></option>
+                                    <option value="Brazil +55"></option>
+                                    <option value="Mexico +52"></option>
+                                    <option value="Nigeria +234"></option>
+                                    <option value="Turkey +90"></option>
+                                    <option value="Saudi Arabia +966"></option>
+                                    <option value="Vietnam +84"></option>
+                                    <option value="Taiwan +886"></option>
+                                </datalist>
+                            </div>
+                            <input id="phoneNumber" name="phoneNumber" type="tel" inputmode="tel" required maxlength="20" placeholder="Phone number">
+                        </div>
+                        <small>Select your country and calling code first. Enter the number you would like Administration to use to contact you or add you to the group.</small>
+                    </div>
+
+                    <div class="field">
+                        <label id="motivationLabel" for="motivation">3. What made you interested in applying to Seoul University? <span>*</span></label>
+                        <textarea id="motivation" name="motivation" required maxlength="1000" rows="4" placeholder="Tell us a little about it..."></textarea>
+                    </div>
+                </section>
+
+                <section class="form-section hidden" data-section="1">
+                    <div class="section-heading">
+                        <span class="section-icon" aria-hidden="true">▤</span>
+                        <div>
+                            <p class="eyebrow">SECTION TWO</p>
+                            <h2 id="roleSectionHeading">Your Intended Role</h2>
+                            <p>Let's find the place that suits you.</p>
+                        </div>
+                    </div>
+
+                    <div class="field" id="currentRoleField">
+                        <label for="intendedRole">4. Which role are you applying for? <span>*</span></label>
+                        <input id="intendedRole" name="intendedRole" maxlength="100" placeholder="Type the role / character you want">
+                        <small>Check the Directory for vacancies before choosing.</small>
+                    </div>
+
+                    <div class="field" id="alternativeRoleField">
+                        <label for="alternativeRoles">5. If your preferred role is unavailable, what 2–3 alternatives would you consider?</label>
+                        <textarea id="alternativeRoles" name="alternativeRoles" rows="3" maxlength="500" placeholder="List any alternatives you would consider"></textarea>
+                    </div>
+
+                    <div class="field">
+                        <label for="placement">6. Which placement are you applying for? <span>*</span></label>
+                        <select id="placement" name="placement" required>
+                            <option value="">Choose your placement</option>
+                            <option value="Vice-Principal">Vice-Principal</option>
+                            <option value="Professor">Professor</option>
+                            <option value="Student">Student</option>
+                        </select>
+                        <button class="button button-outline confirm-placement" type="button" id="confirmPlacement">
+                            Confirm Placement
+                        </button>
+                        <p id="placementStatus" class="field-note" aria-live="polite">Confirm your placement to continue.</p>
+                    </div>
+
+                    <div class="conditional-box hidden" id="conditionalBox">
+                        <p class="eyebrow">A FEW MORE DETAILS</p>
+                        <div id="conditionalQuestions"></div>
+                    </div>
+                </section>
+
+                <section class="form-section hidden" data-section="2">
+                    <div class="section-heading">
+                        <span class="section-icon" aria-hidden="true">◷</span>
+                        <div>
+                            <p class="eyebrow">SECTION THREE</p>
+                            <h2 id="availabilityHeading">Participation &amp; Availability</h2>
+                            <p id="availabilitySubheading">We want your experience here to fit your life.</p>
+                        </div>
+                    </div>
+
+                    <div class="note-card">
+                        We know everyone has a life beyond the screen, and we respect that. You don't need to be available every day. SUSU should feel like a safe place to belong, not another burden.
+                    </div>
+
+                    <div class="field" id="newAvailabilityField">
+                        <label for="participation">7. How actively can you participate? <span>*</span></label>
+                        <select id="participation" name="participation">
+                            <option value="">Choose an option</option>
+                            <option>Regularly</option>
+                            <option>A few times a week</option>
+                            <option>Mainly during events</option>
+                            <option>My schedule varies</option>
+                        </select>
+                    </div>
+
+                    <div class="field hidden" id="existingAvailabilityField">
+                        <label for="availabilityChange">7. Has your availability changed? <span>*</span></label>
+                        <select id="availabilityChange" name="availabilityChange">
+                            <option value="">Choose an option</option>
+                            <option>No change</option>
+                            <option>More available</option>
+                            <option>Less available</option>
+                            <option>Temporarily unavailable</option>
+                        </select>
+                    </div>
+
+                    <div class="field" id="experienceField">
+                        <label for="priorExperience">8. Have you participated in a roleplay community or similar group before? <span>*</span></label>
+                        <select id="priorExperience" name="priorExperience">
+                            <option value="">Choose an option</option>
+                            <option>Yes</option>
+                            <option>No</option>
+                        </select>
+                        <div class="conditional-box hidden" id="experienceDetailsBox">
+                            <label for="experienceDetails">Tell us a little about your experience (optional).</label>
+                            <textarea id="experienceDetails" name="experienceDetails" rows="3" maxlength="600" placeholder="Your previous experience..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="field hidden" id="existingThoughtsField">
+                        <label for="adminThoughts">8. What would you like Administration to know, or what changes would you like to suggest?</label>
+                        <textarea id="adminThoughts" name="adminThoughts" rows="4" maxlength="1000" placeholder="Share anything you'd like us to know..."></textarea>
+                    </div>
+                </section>
+
+                <section class="form-section hidden" data-section="3">
+                    <div class="section-heading">
+                        <span class="section-icon" aria-hidden="true">☑</span>
+                        <div>
+                            <p class="eyebrow">SECTION FOUR</p>
+                            <h2>Final Confirmation</h2>
+                            <p>Please read both statements before proceeding.</p>
+                        </div>
+                    </div>
+
+                    <div class="confirmation-card">
+                        <label class="confirmation-item">
+                            <input type="checkbox" id="confirmAccuracy">
+                            <span>I confirm the information I provided is accurate.</span>
+                        </label>
+
+                        <label class="confirmation-item">
+                            <input type="checkbox" id="confirmFinality">
+                            <span>I understand that once submitted, my application cannot be edited or withdrawn through the website. I'll need to contact Administration if a change is necessary.</span>
+                        </label>
+                    </div>
+
+                    <p class="field-note">You'll be able to review your answers before the final submission.</p>
+                </section>
+
+                <div class="inline-error" id="formError" role="status"></div>
+
+                <div class="form-navigation" id="formNavigation">
+                    <button class="button button-quiet" type="button" id="previousSection">← Back</button>
+                    <button class="button button-primary" type="button" id="nextSection">Next →</button>
+                    <button class="button button-outline hidden" type="button" id="reviewApplication">Review Application</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="review-panel hidden" id="reviewPanel">
+            <p class="eyebrow">FINAL REVIEW</p>
+            <h1>Take one last look.</h1>
+            <p class="intro-copy">Your answers are shown below. If anything needs correcting, go back before submitting.</p>
+            <div id="reviewAnswers" class="review-answers"></div>
+            <div class="action-row">
+                <button class="button button-quiet" id="editApplication">← Go back and edit</button>
+                <button class="button button-primary" id="openSubmitConfirmation">Submit Application</button>
+            </div>
+        </section>
+
+        <section class="status-panel hidden" id="statusPanel">
+            <div class="crest-large" aria-hidden="true">SU</div>
+            <p class="eyebrow" id="statusEyebrow">APPLICATION STATUS</p>
+            <h1 id="statusHeading">Application received.</h1>
+            <p id="statusCopy"></p>
+            <div class="reference-card hidden" id="referenceCard">
+                <small>APPLICATION REFERENCE</small>
+                <strong id="applicationReference"></strong>
+            </div>
+            <div class="status-actions" id="statusActions"></div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <span>SEOUL UNIVERSITY</span>
+        <span>OFFICE OF ADMISSIONS</span>
+    </footer>
+
+    <div class="modal-backdrop hidden" id="submitModal" role="dialog" aria-modal="true" aria-labelledby="submitModalTitle">
+        <div class="modal-card">
+            <p class="eyebrow">FINAL CONFIRMATION</p>
+            <h2 id="submitModalTitle">Ready to submit?</h2>
+            <p>Once submitted, this application cannot be edited or withdrawn through the website. Please make sure you're happy with your answers.</p>
+            <div class="action-row">
+                <button class="button button-quiet" id="cancelSubmission">Not yet</button>
+                <button class="button button-primary" id="confirmSubmission">Confirm &amp; Submit</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

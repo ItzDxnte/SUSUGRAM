@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SUSUGRAM</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700&display=swap" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div id="flash"></div>
+
+
+<!-- =========================
+     SPLASH
+========================= -->
+
+<div class="card" id="splash-card">
+
+    <div class="logo">
+
+        <svg viewBox="0 0 220 220">
+
+            <path class="draw outer"
+            d="M110 18
+            L170 42
+            V95
+            C170 162 145 185 110 192
+            C75 185 50 152 50 102
+            V40
+            Z"/>
+
+            <path class="draw inner"
+            d="M110 34
+            L155 52
+            V100
+            C155 150 136 165 110 170
+            C84 165 65 140 65 100
+            V50
+            Z"/>
+
+            <line class="draw divider"
+            x1="110"
+            y1="58"
+            x2="110"
+            y2="150"/>
+
+            <text class="letter s"
+            x="78"
+            y="115">S</text>
+
+            <text class="letter u"
+            x="120"
+            y="115">U</text>
+
+        </svg>
+
+    </div>
+
+    <h1>SUSUGRAM</h1>
+
+    <div class="line"></div>
+
+    <p>Official Seoul University Platform</p>
+
+    <div class="loader">
+
+        <span></span>
+        <span></span>
+        <span></span>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================
+     WELCOME
+========================= -->
+
+<div class="card welcome-card" id="welcome-card">
+
+    <div class="welcome-logo">
+
+        <svg viewBox="0 0 220 220">
+
+            <path
+            d="M110 18
+            L170 42
+            V95
+            C170 162 145 185 110 192
+            C75 185 50 152 50 102
+            V40
+            Z"/>
+
+            <path
+            d="M110 34
+            L155 52
+            V100
+            C155 150 136 165 110 170
+            C84 165 65 140 65 100
+            V50
+            Z"/>
+
+            <line
+            x1="110"
+            y1="58"
+            x2="110"
+            y2="150"/>
+
+            <text
+            x="78"
+            y="115">S</text>
+
+            <text
+            x="120"
+            y="115">U</text>
+
+        </svg>
+
+    </div>
+
+
+    <h2>Welcome to</h2>
+
+    <h1 class="welcome-title">
+        SUSUGRAM
+    </h1>
+
+    <div class="line"></div>
+
+
+    <p class="welcome-text">
+
+        A WhatsApp roleplay University
+        where stories, friendships and
+        campus life come together as
+        an event-based community.
+
+    </p>
+
+
+    <button class="begin-btn" id="beginJourney">
+
+        Begin Journey
+
+    </button>
+
+
+    <div class="continue">
+    <span>Already have an invitation?</span>
+
+    <a href="#" id="continueInvitation">
+        Continue →
+    </a>
+</div>
+
+<div class="invitation-panel" id="invitationPanel" hidden>
+    <label for="invitationCode">Your invitation code</label>
+
+    <div class="invitation-input-wrap">
+    <input
+        type="password"
+        id="invitationCode"
+        placeholder="Enter invitation code"
+        autocomplete="off"
+        autocapitalize="none"
+        spellcheck="false"
+    >
+
+    <button
+        type="button"
+        id="toggleInvitationVisibility"
+        class="eye-toggle"
+        aria-label="Show invitation code"
+        aria-pressed="false"
+    >
+        <svg
+            class="eye-icon"
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+        >
+            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/>
+            <circle cx="12" cy="12" r="3"/>
+        </svg>
+    </button>
+</div>
+
+    <button type="button" id="verifyInvitation">
+        Verify Invitation
+    </button>
+
+    <p id="invitationMessage" aria-live="polite"></p>
+</div>
+    
+    <button class="back-btn welcome-back"
+        id="welcomeBack"
+        aria-label="Back">
+
+    <span>❀</span>
+    <small>back</small>
+
+</button>
+
+</div>
+
+
+
+<!-- =========================
+     STORY SCREEN
+========================= -->
+
+<div class="story-screen" id="storyScreen">
+
+    <div class="story-card">
+            
+            
+
+
+        <!-- Progress -->
+
+        <div class="story-progress">
+
+            <div class="progress-fill"
+                 id="progressFill">
+            </div>
+
+        </div>
+
+
+
+        <!-- Header -->
+
+        <div class="story-header">
+
+    <div class="story-profile">
+
+        <img
+        src="assets/images/profile.png"
+        alt="Profile">
+
+    </div>
+
+
+    <div class="story-user">
+
+        <span class="username">
+            seoul.university.official
+        </span>
+
+        <span class="time">
+            Now
+        </span>
+
+    </div>
+
+
+    <button class="back-btn story-back"
+        id="storyBack"
+        aria-label="Previous story">
+
+        <span>❀</span>
+        <small>back</small>
+
+    </button>
+
+</div>
+
+
+
+        <!-- Story -->
+
+        <div class="story-content"
+     id="storyContent">
+
+    <div class="story-media"
+         id="storyMedia">
+    </div>
+
+
+    <div class="story-text">
+
+                <div class="welcome-small"
+                     id="storySmall">
+
+                    Welcome to
+
+                </div>
+
+
+                <h2 class="welcome-big"
+                    id="storyTitle">
+
+                    SUSUGRAM
+
+                </h2>
+
+
+                <div class="story-divider">
+                </div>
+
+
+                <p class="story-desc"
+                   id="storyDescription">
+
+                    Discover Seoul University
+                    one Story at a time.
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Bottom Actions -->
+
+        <div class="story-actions">
+
+            <button class="reply-btn"
+                    id="replyButton">
+
+                Send message
+
+            </button>
+
+
+            <button class="heart-btn"
+        id="nextStory"
+        aria-label="Like story">
+
+    <svg class="heart-icon"
+         viewBox="0 0 24 24"
+         aria-hidden="true">
+
+        <path
+            d="M20.84 4.61
+               a5.5 5.5 0 0 0-7.78 0
+               L12 5.67
+               l-1.06-1.06
+               a5.5 5.5 0 0 0-7.78 7.78
+               l1.06 1.06
+               L12 21.23
+               l7.78-7.78
+               1.06-1.06
+               a5.5 5.5 0 0 0 0-7.78z">
+        </path>
+
+    </svg>
+
+</button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================
+     STORY TUTORIAL
+========================= -->
+
+<div class="tutorial-overlay"
+     id="tutorialOverlay">
+
+    <div class="tutorial-card">
+
+        <h2>
+            Welcome to SUSUGRAM
+        </h2>
+
+
+        <p>
+
+            Before you begin, here's a quick guide
+            to help you navigate the introduction.
+
+            <br><br>
+
+            <strong>𖹭 Continue Stories</strong><br>
+
+            Tap the <strong>𖹭</strong> button to move
+            to the next introduction story. Each story
+            introduces a different part of Seoul University
+            and the SUSUGRAM experience.
+
+            <br><br>
+
+            <strong>Send message</strong><br>
+
+            Prefer to explore immediately? Tap
+            <strong>Send message</strong> to skip the
+            introduction and enter the SUSUGRAM feed.
+            You can replay these introduction stories
+            anytime from your Profile.
+
+        </p>
+
+
+        <button id="tutorialClose">
+
+            Alright Boss
+
+        </button>
+
+    </div>
+
+</div>
+
+
+
+
+<script src="script.js"></script>
+
+</body>
+
+</html>

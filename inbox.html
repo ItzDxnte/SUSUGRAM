@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>SUSUGRAM — Inbox</title>
+
+<link rel="preconnect"
+      href="https://fonts.googleapis.com">
+
+<link rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700&display=swap"
+      rel="stylesheet">
+
+<link rel="stylesheet"
+      href="inbox.css">
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     INBOX HEADER
+========================================================= -->
+
+<header class="inbox-header">
+
+    <div class="header-side">
+
+        <a href="feed.html"
+           class="back-btn"
+           aria-label="Back">
+
+            <svg viewBox="0 0 24 24">
+
+                <path d="M19 12H5"/>
+
+                <path d="M12 19L5 12L12 5"/>
+
+            </svg>
+
+        </a>
+
+    </div>
+
+
+    <div class="header-title">
+
+        <span class="header-welcome">
+            Welcome to
+        </span>
+
+        <span class="header-brand">
+            SUSUGRAM
+        </span>
+
+    </div>
+
+
+    <div class="header-side">
+
+        
+    
+        <button
+            class="header-more"
+            id="headerMore"
+            type="button"
+            aria-label="Open Quick Access">
+
+            <span class="hamburger-icon">
+                <i></i>
+                <i></i>
+            </span>
+
+        </button>
+
+
+    </div>
+
+</header>
+
+
+
+<!-- =========================================================
+     MAIN INBOX
+========================================================= -->
+
+<main class="inbox-page">
+
+
+    <!-- =====================================================
+         INBOX INTRO
+    ====================================================== -->
+
+    <section class="inbox-intro">
+
+        <h1>
+            Inbox
+        </h1>
+
+        <p>
+            Official messages and assistance from
+            Seoul University.
+        </p>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         CONTACT LIST
+    ====================================================== -->
+
+    <section class="contact-list">
+
+
+        <!-- =================================================
+             OFFICIAL ACCOUNT
+        ================================================== -->
+
+        <button
+            class="contact-card"
+            data-contact="official">
+
+
+            <div class="contact-avatar-wrap">
+
+                <img
+                    src="assets/images/profile.png"
+                    class="contact-avatar"
+                    alt="Seoul University Official">
+
+                <span class="verified-dot">
+
+                    ✓
+
+                </span>
+
+            </div>
+
+
+            <div class="contact-details">
+
+                <div class="contact-name-row">
+
+                    <h2>
+                        Seoul University Official
+                    </h2>
+
+                    <span class="official-label">
+                        Official
+                    </span>
+
+                </div>
+
+                <p>
+                    Official messages from Seoul University
+                </p>
+
+            </div>
+
+
+            <div class="contact-arrow">
+
+                <svg viewBox="0 0 24 24">
+
+                    <path d="M9 18L15 12L9 6"/>
+
+                </svg>
+
+            </div>
+
+
+        </button>
+
+
+
+        <!-- =================================================
+             ADMIN ASSISTANCE
+        ================================================== -->
+
+        <button
+            class="contact-card"
+            data-contact="admin">
+
+
+            <div class="contact-avatar-wrap">
+
+                <img
+                    src="assets/images/admin.png"
+                    class="contact-avatar"
+                    alt="Admin Jungkook of SUSU">
+
+            </div>
+
+
+            <div class="contact-details">
+
+                <div class="contact-name-row">
+
+                    <h2>
+                        Admin Jungkook of SUSU
+                    </h2>
+
+                </div>
+
+                <p>
+                    Need help? Get your SUSUGRAM doubts cleared.
+                </p>
+
+            </div>
+
+
+            <div class="contact-arrow">
+
+                <svg viewBox="0 0 24 24">
+
+                    <path d="M9 18L15 12L9 6"/>
+
+                </svg>
+
+            </div>
+
+
+        </button>
+
+
+    </section>
+
+
+
+    <!-- =====================================================
+         INBOX NOTE
+    ====================================================== -->
+
+    <div class="inbox-note">
+
+        <svg viewBox="0 0 24 24">
+
+            <circle cx="12"
+                    cy="12"
+                    r="9"/>
+
+            <path d="M12 10V16"/>
+
+            <circle cx="12"
+                    cy="7"
+                    r=".6"
+                    fill="currentColor"
+                    stroke="none"/>
+
+        </svg>
+
+        <p>
+            SUSUGRAM is an official communication space.
+            The assistance inbox uses guided responses
+            instead of direct messaging.
+        </p>
+
+    </div>
+
+
+</main>
+
+
+
+<!-- =========================================================
+     CONVERSATION VIEWER
+========================================================= -->
+
+<section
+    class="conversation"
+    id="conversation"
+    aria-hidden="true">
+
+
+    <!-- =====================================================
+         CONVERSATION HEADER
+    ====================================================== -->
+
+    <header class="conversation-header">
+
+
+        <button
+            class="conversation-back"
+            id="conversationBack"
+            aria-label="Back to inbox">
+
+            <svg viewBox="0 0 24 24">
+
+                <path d="M19 12H5"/>
+
+                <path d="M12 19L5 12L12 5"/>
+
+            </svg>
+
+        </button>
+
+
+        <div class="conversation-profile">
+
+            <div class="conversation-avatar-wrap">
+
+                <img
+                    id="conversationAvatar"
+                    src="assets/images/profile.png"
+                    alt="">
+
+                <span
+                    class="conversation-online"
+                    id="conversationOnline">
+                </span>
+
+            </div>
+
+
+            <div>
+
+                <h2 id="conversationName">
+                    Seoul University Official
+                </h2>
+
+                <span id="conversationStatus">
+                    Official Account
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="conversation-header-spacer"></div>
+        
+        
+
+
+    </header>
+
+
+
+    <!-- =====================================================
+         MESSAGE AREA
+    ====================================================== -->
+
+    <div
+        class="message-area"
+        id="messageArea">
+
+
+        <!-- Messages are generated by inbox.js -->
+
+
+    </div>
+
+
+
+    <!-- =====================================================
+         OFFICIAL ACCOUNT FOOTER
+    ====================================================== -->
+
+    <div
+        class="conversation-footer"
+        id="conversationFooter">
+
+        <!-- Generated by JavaScript -->
+
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =========================================================
+     BOTTOM NAVIGATION
+========================================================= -->
+
+<nav class="bottom-nav">
+
+
+    <!-- HOME -->
+
+    <a href="feed.html"
+       class="nav-item">
+
+        <svg viewBox="0 0 24 24">
+
+            <path
+                d="M3 10.5
+                   L12 3
+                   L21 10.5
+                   V21
+                   H14
+                   V15
+                   H10
+                   V21
+                   H3Z"/>
+
+        </svg>
+
+        <span>
+            Home
+        </span>
+
+    </a>
+
+
+
+    <!-- DIRECTORY -->
+
+    <a href="directory.html"
+       class="nav-item">
+
+        <svg viewBox="0 0 24 24">
+
+            <rect x="3"
+                  y="3"
+                  width="7"
+                  height="7"
+                  rx="1"/>
+
+            <rect x="14"
+                  y="3"
+                  width="7"
+                  height="7"
+                  rx="1"/>
+
+            <rect x="3"
+                  y="14"
+                  width="7"
+                  height="7"
+                  rx="1"/>
+
+            <rect x="14"
+                  y="14"
+                  width="7"
+                  height="7"
+                  rx="1"/>
+
+        </svg>
+
+        <span>
+            Directory
+        </span>
+
+    </a>
+
+
+
+    <!-- APPLICATION -->
+
+    <a href="application.html"
+       class="nav-item">
+
+        <svg viewBox="0 0 24 24">
+
+            <path
+                d="M6 3
+                   H15
+                   L19 7
+                   V21
+                   H6Z"/>
+
+            <path d="M14 3V8H19"/>
+
+            <path d="M9 12H16"/>
+
+            <path d="M9 16H16"/>
+
+        </svg>
+
+        <span>
+            Application
+        </span>
+
+    </a>
+
+
+
+    <!-- INBOX -->
+
+    <a href="inbox.html"
+       class="nav-item active">
+
+        <svg viewBox="0 0 24 24">
+
+            <path d="M3 5H21V19H3Z"/>
+
+            <path d="M3 7L12 14L21 7"/>
+
+        </svg>
+
+        <span>
+            Inbox
+        </span>
+
+    </a>
+
+
+
+    <!-- PROFILE -->
+
+    <a href="profile.html"
+       class="nav-item">
+
+        <svg viewBox="0 0 24 24">
+
+            <circle cx="12"
+                    cy="8"
+                    r="4"/>
+
+            <path
+                d="M4 21
+                   C4 16 8 13 12 13
+                   C16 13 20 16 20 21"/>
+
+        </svg>
+
+        <span>
+            Profile
+        </span>
+
+    </a>
+
+
+</nav>
+
+
+
+<script type="module" src="firebase-db.js"></script>
+<script src="inbox.js" defer></script>
+
+</body>
+
+
+</html>

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SUSUGRAM — Administration</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+
+    <!-- =====================================================
+         STEP 4: CREDENTIAL VERIFICATION SCREEN
+    ====================================================== -->
+    <main class="auth-gate" id="authGate" hidden>
+        <section class="auth-card" aria-label="Administration Verification">
+            <span class="auth-emblem">SU</span>
+            <p class="auth-eyebrow">SEOUL UNIVERSITY · RESTRICTED</p>
+            <h1>Administration Access</h1>
+            <p class="auth-sub">Enter your administrator identity and key to continue.</p>
+
+            <form id="adminLoginForm" novalidate>
+                <div class="field-group">
+                    <label for="adminNameInput">Admin Name</label>
+                    <input id="adminNameInput" type="text" autocomplete="off" placeholder="Enter Admin Name">
+                </div>
+
+                <div class="field-group">
+                    <label for="adminPassInput">Password</label>
+                    <input id="adminPassInput" type="password" autocomplete="off" placeholder="Enter Password">
+                </div>
+
+                <p class="auth-error" id="authError" role="alert" hidden></p>
+
+                <button type="submit" class="btn-primary">Verify Credentials</button>
+                <button type="button" class="btn-ghost" id="exitToFeedBtn">Return to SUSUGRAM</button>
+            </form>
+        </section>
+    </main>
+
+    <!-- =====================================================
+         STEP 5: DECOY POPUP — CLICK THE WORD "DENIED"
+    ====================================================== -->
+    <div class="decoy-overlay" id="decoyOverlay" hidden>
+        <section class="decoy-modal" role="dialog" aria-modal="true" aria-label="Security Notice">
+            <p class="decoy-eyebrow">SECURITY CHECKPOINT</p>
+            <h2>Authentication <span id="deniedTriggerWord" class="denied-word">DENIED</span></h2>
+            <p class="decoy-desc">
+                Session mismatch detected at checkpoint 05. Unauthorized access attempts are logged under Seoul University security protocol.
+            </p>
+            <button type="button" class="btn-ghost" id="decoyDismissBtn">Dismiss</button>
+        </section>
+    </div>
+
+    <!-- =====================================================
+         MAIN ADMIN PANEL (UNLOCKED AFTER STEP 5)
+    ====================================================== -->
+    <div class="admin-shell" id="adminShell" hidden>
+        <header class="admin-header">
+            <div>
+                <p class="admin-eyebrow">SEOUL UNIVERSITY · COMMAND</p>
+                <h1>Admin Panel</h1>
+            </div>
+            <div class="header-right-actions">
+                <button type="button" class="btn-chip" id="seedDemoDataBtn" title="Load sample applicants & roles for testing">Sample Data</button>
+                <button type="button" class="btn-chip btn-danger-chip" id="lockAdminBtn">Lock</button>
+            </div>
+        </header>
+
+        <!-- SECTION TABS -->
+        <nav class="admin-tabs" aria-label="Admin sections">
+            <button type="button" class="admin-tab active" data-section="overview">Insights</button>
+            <button type="button" class="admin-tab" data-section="applications">Applications</button>
+            <button type="button" class="admin-tab" data-section="inbox">Official Inbox</button>
+            <button type="button" class="admin-tab" data-section="directory">Directory</button>
+            <button type="button" class="admin-tab" data-section="community">Likes &amp; Comments</button>
+            <button type="button" class="admin-tab" data-section="logs">Activity Log</button>
+        </nav>
+
+        <main class="admin-main">
+
+            <!-- 1. INSIGHTS & PROFILE STATS -->
+            <section class="admin-section active" id="sec-overview">
+                <div class="stats-grid">
+                    <article class="stat-card">
+                        <span>Site Visits</span>
+                        <strong id="metricVisits">0</strong>
+                    </article>
+                    <article class="stat-card">
+                        <span>Applications</span>
+                        <strong id="metricAppsTotal">0</strong>
+                    </article>
+                    <article class="stat-card">
+                        <span>Approved</span>
+                        <strong id="metricAppsApproved">0</strong>
+                    </article>
+                    <article class="stat-card">
+                        <span>Pending</span>
+                        <strong id="metricAppsPending">0</strong>
+                    </article>
+                </div>
+
+                <!-- UNSENT ACCEPTANCE LETTER REMINDERS -->
+                <article class="panel-card">
+                    <div class="panel-head">
+                        <h2>Acceptance Letter Insights</h2>
+                        <span class="badge-soft" id="unsentBadge">0 pending</span>
+                    </div>
+                    <p class="panel-note">
+                        Approved applicants who haven't received their acceptance letter in SUSUGRAM Inbox yet appear here.
+                    </p>
+                    <div id="unsentLettersList" class="stack-list"></div>
+                </article>
+
+                <!-- PROFILE FOLLOWERS & FOLLOWING CONTROL -->
+                <article class="panel-card">
+                    <div class="panel-head">
+                        <h2>Profile Stats Control</h2>
+                        <span class="badge-soft">Syncs to Profile</span>
+                    </div>
+                    <p class="panel-note">
+                        Update total Seoulies (followers) as members join—for example from 105 to 125.
+                    </p>
+                    <div class="inline-form">
+                        <div class="field-group compact">
+                            <label for="profileFollowersInput">Followers (Seoulies)</label>
+                            <input id="profileFollowersInput" type="number" min="0" step="1">
+                        </div>
+                        <div class="field-group compact">
+                            <label for="profileFollowingInput">Following</label>
+                            <input id="profileFollowingInput" type="number" min="0" step="1">
+                        </div>
+                        <button type="button" class="btn-primary" id="saveProfileStatsBtn">Update Stats</button>
+                    </div>
+                    <p class="feedback-line" id="profileStatsFeedback"></p>
+                </article>
+            </section>
+
+            <!-- 2. APPLICATIONS CONTROL CENTER -->
+            <section class="admin-section" id="sec-applications">
+                <article class="panel-card">
+                    <div class="panel-head">
+                        <h2>Submitted Applications</h2>
+                        <span class="badge-soft" id="appSearchCount">0 shown</span>
+                    </div>
+
+                    <div class="toolbar-row">
+                        <input id="appSearchInput" type="search" placeholder="Search by RP name, Ref ID (SU-...), role, or WhatsApp...">
+                        <select id="appStatusFilter" aria-label="Filter by status">
+                            <option value="all">All Statuses</option>
+                            <option value="pending">Pending</option>
+                            <option value="approved">Approved</option>
+                            <option value="rejected">Rejected</option>
+                            <option value="correction">Correction Requested</option>
+                        </select>
+                    </div>
+
+                    <div id="applicationsList" class="stack-list"></div>
+                </article>
+
+                <!-- SELECTED APPLICATION INSPECTOR -->
+                <article class="panel-card" id="applicationDetailCard" hidden>
+                    <div class="panel-head">
+                        <h2 id="detailApplicantName">Applicant Details</h2>
+                        <button type="button" class="btn-chip" id="closeDetailBtn">Close</button>
+                    </div>
+                    <div id="applicationDetailBody" class="detail-body"></div>
+
+                    <div class="field-group">
+                        <label for="decisionReasonInput">Decision / Correction / Rejection Note</label>
+                        <textarea id="decisionReasonInput" rows="2" placeholder="Optional or required reason / instructions for the applicant..."></textarea>
+                    </div>
+
+                                        <div class="action-row">
+                        <button type="button" class="btn-chip" id="viewFullAppBtn">View Full Application</button>
+                        <button type="button" class="btn-approve" id="approveAppBtn">Approve</button>
+                        <button type="button" class="btn-warn" id="correctionAppBtn">Request Correction</button>
+                        <button type="button" class="btn-reject" id="rejectAppBtn">Reject</button>
+                    </div>
+
+
+                    <div class="history-box">
+                        <h3>Application History</h3>
+                        <ul id="applicationHistoryList" class="history-list"></ul>
+                    </div>
+                </article>
+            </section>
+
+            <!-- 3. OFFICIAL INBOX CONTROLLER (PER-APPLICANT) -->
+            <section class="admin-section" id="sec-inbox">
+                <article class="panel-card">
+                    <div class="panel-head">
+                        <h2>Seoul University Official · Inbox Sender</h2>
+                        <span class="badge-soft">Triggers Bell "1"</span>
+                    </div>
+                    <p class="panel-note">
+                        Select an applicant (especially approved ones) to send, edit, or delete private messages in their SUSUGRAM Inbox.
+                    </p>
+
+                    <div class="field-group">
+                        <label for="inboxApplicantSelect">Select Applicant</label>
+                        <select id="inboxApplicantSelect"></select>
+                    </div>
+
+                    <div id="selectedApplicantMeta" class="meta-strip"></div>
+
+                    <div class="field-group">
+                        <div class="label-row">
+                            <label for="officialMessageInput">Message from seoul.university.official</label>
+                            <button type="button" class="link-btn" id="insertAcceptanceTemplateBtn">Insert Acceptance Letter</button>
+                        </div>
+                        <textarea id="officialMessageInput" rows="4" placeholder="Write acceptance letter, correction note, or official message..."></textarea>
+                    </div>
+
+                    <div class="action-row">
+                        <button type="button" class="btn-primary" id="sendOfficialMessageBtn">Send &amp; Notify ("1")</button>
+                        <button type="button" class="btn-ghost" id="cancelEditMessageBtn" hidden>Cancel Edit</button>
+                    </div>
+
+                    <div class="history-box">
+                        <h3>Messages for Selected Applicant</h3>
+                        <div id="applicantMessagesList" class="stack-list"></div>
+                    </div>
+                </article>
+            </section>
+
+            <!-- 4. DIRECTORY & VACANCY MANAGER -->
+            <section class="admin-section" id="sec-directory">
+                <article class="panel-card">
+                    <div class="panel-head">
+                        <h2>Add New Directory Role</h2>
+                    </div>
+                    <div class="role-form-grid">
+                        <div class="field-group compact">
+                            <label for="newRoleName">Role / Character Name</label>
+                            <input id="newRoleName" type="text" placeholder="e.g. Student Council President">
+                        </div>
+                                                <div class="field-group compact">
+                            <label for="newRoleGroup">From (Group / Category)</label>
+                            <input id="newRoleGroup" type="text" placeholder="e.g. BTS, Cortis, Actor...">
+                        </div>
+
+                        <div class="field-group compact">
+                            <label for="newRoleStatus">Availability</label>
+                            <select id="newRoleStatus">
+                                <option value="vacant">Vacant</option>
+                                <option value="taken">Non-Vacant (Taken)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-primary" id="addDirectoryRoleBtn">Add Role to Directory</button>
+                </article>
+
+                <article class="panel-card">
+                    <div class="panel-head">
+                        <h2>Directory Roles &amp; Vacancies</h2>
+                        <select id="directoryFilterSelect" aria-label="Filter directory roles">
+                            <option value="all">All Roles</option>
+                            <option value="vacant">Vacant Only</option>
+                            <option value="taken">Non-Vacant Only</option>
+                        </select>
+                    </div>
+                    <div id="directoryRolesList" class="stack-list"></div>
+                </article>
+            </section>
+
+            <!-- 5. LIKES & COMMENTS MODERATION -->
+            <section class="admin-section" id="sec-community">
+                <article class="panel-card">
+                    <div class="panel-head">
+                        <h2>Post Likes Overview</h2>
+                    </div>
+                    <div id="likesSummaryList" class="stack-list"></div>
+                </article>
+
+                <article class="panel-card">
+                    <div class="panel-head">
+                        <h2>All Comments (Moderate / Delete)</h2>
+                    </div>
+                    <div id="adminCommentsList" class="stack-list"></div>
+                </article>
+            </section>
+
+            <!-- 6. ACTIVITY LOG -->
+            <section class="admin-section" id="sec-logs">
+                <article class="panel-card">
+                    <div class="panel-head">
+                        <h2>Admin Activity Log</h2>
+                        <button type="button" class="btn-chip" id="clearLogsBtn">Clear Log</button>
+                    </div>
+                    <p class="panel-note">
+                        Tracks every action you take—what changed, for whom, when, and why.
+                    </p>
+                    <div id="activityLogList" class="stack-list"></div>
+                </article>
+            </section>
+
+        </main>
+    </div>
+    
+        <!-- FULL APPLICATION MODAL -->
+    <div class="decoy-overlay" id="fullAppModal" hidden>
+        <section class="full-app-modal" role="dialog" aria-modal="true" aria-labelledby="fullAppModalTitle">
+            <div class="panel-head">
+                <div>
+                    <p class="admin-eyebrow">COMPLETE SUBMISSION</p>
+                    <h2 id="fullAppModalTitle">Full Application</h2>
+                </div>
+                <button type="button" class="btn-chip" id="closeFullAppModalBtn">Close</button>
+            </div>
+            <div id="fullAppModalBody" class="full-app-body"></div>
+        </section>
+    </div>
+
+        <script type="module" src="firebase-db.js"></script>
+    <script src="admin.js"></script>
+</body>
+
+
+</html>

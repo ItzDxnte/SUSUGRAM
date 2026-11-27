@@ -1,0 +1,1941 @@
+:root{
+
+--bg:#E8E2D6;
+--bg-deep:#D8D0C1;
+
+--card:#F8F2E7;
+--card-soft:#F3EBDD;
+
+--border:#D8C7A5;
+--border-soft:rgba(177,145,82,.28);
+
+--text:#3A2935;
+--text-dark:#2F222C;
+
+--sub:#81776D;
+
+--accent:#B89452;
+--accent-light:#D7C08D;
+--gold:#C2A15B;
+
+--white:#FFFDF8;
+
+}
+
+
+/* =========================
+   RESET
+========================= */
+
+*{
+
+margin:0;
+padding:0;
+box-sizing:border-box;
+
+}
+
+
+/* =========================
+   BODY
+========================= */
+
+body{
+
+background:
+radial-gradient(
+circle at center,
+#F1ECE2 0%,
+#E8E2D6 35%,
+#DCD4C6 68%,
+#CFC5B4 100%
+);
+
+height:100vh;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+padding-top:0;
+
+overflow:hidden;
+
+font-family:Inter,sans-serif;
+
+}
+
+
+/* =========================
+   FLASH
+========================= */
+
+#flash{
+
+position:fixed;
+
+inset:0;
+
+background:#FFFDF8;
+
+opacity:1;
+
+pointer-events:none;
+
+animation:flash .35s forwards;
+
+}
+
+
+/* =========================
+   MAIN CARD
+========================= */
+
+.card{
+
+width:min(92%,420px);
+
+padding:42px;
+
+background:
+linear-gradient(
+145deg,
+#FBF6ED,
+#F6EFE3
+);
+
+border:1px solid var(--border);
+
+border-radius:28px;
+
+box-shadow:
+
+0 35px 90px rgba(74,57,38,.20),
+
+0 0 0 1px rgba(194,161,91,.14),
+
+0 0 35px rgba(194,161,91,.12),
+
+0 12px 35px rgba(74,57,38,.10);
+
+backdrop-filter:blur(10px);
+
+display:flex;
+
+flex-direction:column;
+
+align-items:center;
+
+}
+
+
+/* =========================
+   SVG
+========================= */
+
+svg{
+
+width:120px;
+
+height:120px;
+
+margin-bottom:26px;
+
+}
+
+
+.draw{
+
+fill:none;
+
+stroke:var(--text);
+
+stroke-width:5;
+
+stroke-linecap:round;
+
+stroke-linejoin:round;
+
+stroke-dasharray:700;
+
+stroke-dashoffset:700;
+
+animation:draw 1.4s forwards;
+
+}
+
+
+.inner{
+
+animation-delay:.45s;
+
+}
+
+
+.divider{
+
+stroke:var(--gold);
+
+stroke-width:4;
+
+animation-delay:1.1s;
+
+}
+
+
+.letter{
+
+font-size:36px;
+
+font-family:'Cinzel',serif;
+
+font-weight:700;
+
+fill:var(--text);
+
+opacity:0;
+
+}
+
+
+.s{
+
+animation:fade .35s forwards;
+
+animation-delay:1.5s;
+
+}
+
+
+.u{
+
+animation:fade .35s forwards;
+
+animation-delay:1.8s;
+
+}
+
+
+/* =========================
+   TEXT
+========================= */
+
+h1{
+
+margin-top:18px;
+
+font-family:Poppins,sans-serif;
+
+font-size:38px;
+
+letter-spacing:8px;
+
+color:var(--text);
+
+opacity:0;
+
+animation:fadeUp .6s forwards;
+
+animation-delay:2.2s;
+
+}
+
+
+.line{
+
+margin:22px 0;
+
+width:180px;
+
+height:1px;
+
+opacity:.8;
+
+background:
+linear-gradient(
+90deg,
+transparent,
+var(--accent-light),
+var(--gold),
+var(--accent-light),
+transparent
+);
+
+opacity:0;
+
+animation:lineGrow .6s ease forwards;
+
+animation-delay:2.6s;
+
+}
+
+
+.card > p{
+
+color:var(--sub);
+
+font-size:15px;
+
+letter-spacing:1px;
+
+opacity:0;
+
+animation:fade .5s forwards;
+
+animation-delay:2.8s;
+
+}
+
+
+/* =========================
+   LOADER
+========================= */
+
+.loader{
+
+display:flex;
+
+gap:10px;
+
+margin-top:28px;
+
+opacity:0;
+
+animation:fade .5s forwards;
+
+animation-delay:3.1s;
+
+}
+
+
+.loader span{
+
+width:10px;
+
+height:10px;
+
+border-radius:50%;
+
+background:var(--gold);
+
+animation:bounce .9s infinite;
+
+}
+
+
+.loader span:nth-child(2){
+
+animation-delay:.2s;
+
+}
+
+
+.loader span:nth-child(3){
+
+animation-delay:.4s;
+
+}
+
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes flash{
+
+100%{
+
+opacity:0;
+
+visibility:hidden;
+
+}
+
+}
+
+
+@keyframes draw{
+
+to{
+
+stroke-dashoffset:0;
+
+}
+
+}
+
+
+@keyframes fade{
+
+to{
+
+opacity:1;
+
+}
+
+}
+
+
+@keyframes fadeUp{
+
+from{
+
+opacity:0;
+
+transform:translateY(15px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:none;
+
+}
+
+}
+
+
+@keyframes bounce{
+
+0%,100%{
+
+transform:translateY(0);
+
+opacity:.35;
+
+}
+
+50%{
+
+transform:translateY(-8px);
+
+opacity:1;
+
+}
+
+}
+
+
+@keyframes lineGrow{
+
+from{
+
+width:0;
+
+opacity:0;
+
+}
+
+to{
+
+width:180px;
+
+opacity:.8;
+
+}
+
+}
+
+
+/* =========================
+   WELCOME CARD
+========================= */
+
+.welcome-card{
+
+position:absolute;
+
+opacity:0;
+
+pointer-events:none;
+
+transform:translateY(40px);
+
+transition:
+opacity .8s,
+transform .8s;
+
+padding:46px;
+
+min-height:520px;
+
+justify-content:center;
+
+}
+
+
+.welcome-card.show{
+
+opacity:1;
+
+pointer-events:auto;
+
+transform:translateY(0);
+
+}
+
+
+#splash-card.hide{
+
+opacity:0;
+
+transform:scale(.96);
+
+transition:
+opacity .8s,
+transform .8s;
+
+}
+
+
+/* =========================
+   WELCOME LOGO
+========================= */
+
+.welcome-logo svg{
+
+width:82px;
+
+height:82px;
+
+margin-bottom:26px;
+
+}
+
+
+.welcome-logo path,
+.welcome-logo line{
+
+fill:none;
+
+stroke:var(--text);
+
+stroke-width:5;
+
+stroke-linecap:round;
+
+stroke-linejoin:round;
+
+}
+
+
+.welcome-logo line{
+
+stroke:var(--gold);
+
+}
+
+
+.welcome-logo text{
+
+fill:var(--text);
+
+font-size:34px;
+
+font-family:'Cinzel',serif;
+
+font-weight:700;
+
+}
+
+
+.welcome-card h2{
+
+font-size:18px;
+
+font-weight:500;
+
+color:var(--sub);
+
+margin-bottom:8px;
+
+}
+
+
+.welcome-title{
+
+margin-top:0;
+
+font-size:38px;
+
+color:var(--text);
+
+}
+
+
+.welcome-text{
+
+margin-top:6px;
+
+text-align:center;
+
+line-height:1.8;
+
+color:var(--sub);
+
+}
+
+
+/* =========================
+   BEGIN BUTTON
+========================= */
+
+.begin-btn{
+
+margin-top:34px;
+
+width:100%;
+
+height:54px;
+
+background:
+
+linear-gradient(
+145deg,
+#44333D,
+#342731
+);
+
+border:1px solid var(--gold);
+
+border-radius:16px;
+
+color:#FFFDF8;
+
+font-size:16px;
+
+font-weight:600;
+
+cursor:pointer;
+
+transition:.3s;
+
+box-shadow:
+
+0 8px 20px rgba(70,51,42,.16),
+
+inset 0 1px 0 rgba(255,255,255,.08);
+
+}
+
+
+.begin-btn:hover{
+
+box-shadow:
+
+0 0 22px rgba(194,161,91,.28),
+
+0 10px 28px rgba(70,51,42,.18);
+
+}
+
+
+/* =========================
+   CONTINUE
+========================= */
+
+.continue{
+
+margin-top:26px;
+
+display:flex;
+
+flex-direction:column;
+
+align-items:center;
+
+gap:8px;
+
+}
+
+
+.continue span{
+
+color:var(--sub);
+
+font-size:14px;
+
+}
+
+
+.continue a{
+
+text-decoration:none;
+
+color:var(--gold);
+
+font-weight:600;
+
+}
+
+
+/* =========================
+   STORY SCREEN
+========================= */
+
+.story-screen{
+
+position:absolute;
+
+inset:0;
+
+display:flex;
+
+justify-content:center;
+
+align-items:flex-start;
+
+padding-top:28px;
+
+opacity:0;
+
+pointer-events:none;
+
+transition:.6s;
+
+}
+
+
+.story-screen.show{
+
+opacity:1;
+
+pointer-events:auto;
+
+}
+
+
+.story-screen.show .story-card{
+
+transform:scale(1);
+
+}
+
+
+/* =========================
+   STORY CARD
+========================= */
+
+.story-card{
+
+width:min(92%,420px);
+
+height:min(90vh,820px);
+
+background:
+
+linear-gradient(
+145deg,
+#FAF4E9,
+#F1E8D9
+);
+
+border-radius:28px;
+
+border:1px solid var(--border);
+
+box-shadow:
+
+0 35px 90px rgba(74,57,38,.22),
+
+0 0 0 1px rgba(194,161,91,.16),
+
+0 0 45px rgba(194,161,91,.13),
+
+0 15px 35px rgba(74,57,38,.12);
+
+padding:12px;
+
+display:flex;
+
+flex-direction:column;
+
+transform:scale(.94);
+
+transition:.45s;
+
+}
+
+
+/* =========================
+   STORY PROGRESS
+========================= */
+
+.story-progress{
+
+height:4px;
+
+background:rgba(92,73,54,.14);
+
+border-radius:20px;
+
+overflow:hidden;
+
+margin-bottom:18px;
+
+margin-left:0;
+
+margin-right:0;
+
+}
+
+
+.progress-fill{
+
+height:100%;
+
+width:20%;
+
+background:
+
+linear-gradient(
+90deg,
+var(--accent-light),
+var(--gold)
+);
+
+border-radius:20px;
+
+transition:width .35s ease;
+
+}
+
+
+/* =========================
+   STORY HEADER
+========================= */
+
+.story-header{
+
+display:flex;
+
+align-items:center;
+
+gap:12px;
+
+min-height:44px;
+
+}
+
+
+.story-profile{
+
+width:44px;
+
+height:44px;
+
+border-radius:50%;
+
+padding:2px;
+
+background:
+
+linear-gradient(
+135deg,
+var(--gold),
+var(--accent-light),
+#A88343
+);
+
+}
+
+
+.story-profile img{
+
+width:100%;
+
+height:100%;
+
+border-radius:50%;
+
+object-fit:cover;
+
+border:2px solid #F5EDE0;
+
+}
+
+
+.story-user{
+
+display:flex;
+
+flex-direction:column;
+
+flex:1;
+
+min-width:0;
+
+}
+
+
+.username{
+
+color:var(--text);
+
+font-size:14px;
+
+font-weight:600;
+
+}
+
+
+.time{
+
+font-size:12px;
+
+color:var(--sub);
+
+margin-top:2px;
+
+}
+
+
+/* =========================
+   STORY CONTENT
+========================= */
+
+.story-content{
+
+position:relative;
+
+flex:1;
+
+overflow:hidden;
+
+border-radius:18px;
+
+margin-top:18px;
+
+display:flex;
+
+align-items:flex-end;
+
+padding:34px;
+
+}
+
+
+.story-media{
+
+position:absolute;
+
+inset:0;
+
+width:100%;
+
+height:100%;
+
+overflow:hidden;
+
+border-radius:18px;
+
+z-index:0;
+
+}
+
+
+.story-media img,
+.story-media video{
+
+position:absolute;
+
+inset:0;
+
+width:100%;
+
+height:100%;
+
+object-fit:cover;
+
+object-position:center;
+
+display:block;
+
+}
+
+
+/* =========================
+   VIDEO
+========================= */
+
+.story-media video{
+
+background:#000;
+
+}
+
+
+/* =========================
+   STORY DARK GRADIENT
+========================= */
+
+.story-content::after{
+
+content:"";
+
+position:absolute;
+
+left:0;
+
+right:0;
+
+bottom:0;
+
+height:45%;
+
+background:
+
+linear-gradient(
+transparent,
+rgba(43,31,35,.82)
+);
+
+z-index:1;
+
+pointer-events:none;
+
+}
+
+
+/* =========================
+   STORY TEXT
+========================= */
+
+.story-text{
+
+position:absolute;
+
+left:24px;
+
+right:24px;
+
+bottom:34px;
+
+color:white;
+
+z-index:2;
+
+}
+
+
+.story-text h2{
+
+font-size:28px;
+
+margin-bottom:10px;
+
+color:white;
+
+}
+
+
+.story-text p{
+
+font-size:16px;
+
+line-height:1.6;
+
+color:#F5EFE5;
+
+white-space:normal;
+
+}
+
+
+/* =========================
+   STORY TEXT ANIMATION
+========================= */
+
+.welcome-small{
+
+opacity:0;
+
+animation:appear .65s cubic-bezier(.22,1,.36,1) forwards;
+
+animation-delay:.4s;
+
+}
+
+
+.welcome-big{
+
+opacity:0;
+
+animation:appear .75s cubic-bezier(.22,1,.36,1) forwards;
+
+animation-delay:1.1s;
+
+}
+
+
+.story-divider{
+
+height:1px;
+
+width:0;
+
+background:
+
+linear-gradient(
+90deg,
+transparent,
+var(--accent-light),
+var(--gold),
+transparent
+);
+
+margin:22px 0;
+
+opacity:0;
+
+animation:storyLine .8s cubic-bezier(.22,1,.36,1) forwards;
+
+animation-delay:1.8s;
+
+}
+
+
+.story-desc{
+
+opacity:0;
+
+animation:appear .7s ease forwards;
+
+animation-delay:2.5s;
+
+animation-fill-mode:forwards;
+
+}
+
+
+/* =========================
+   STORY ANIMATIONS
+========================= */
+
+@keyframes appear{
+
+from{
+
+opacity:0;
+
+transform:translateY(18px);
+
+filter:blur(8px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+filter:blur(0);
+
+}
+
+}
+
+
+@keyframes storyLine{
+
+0%{
+
+width:0;
+
+opacity:0;
+
+}
+
+100%{
+
+width:170px;
+
+opacity:1;
+
+}
+
+}
+
+
+/* =========================
+   STORY ACTIONS
+========================= */
+
+.story-actions{
+
+display:flex;
+
+align-items:center;
+
+gap:14px;
+
+padding-top:16px;
+
+}
+
+/* =========================
+   DECORATIVE BACK BUTTON
+========================= */
+
+.back-btn{
+
+    border:none;
+
+    background:none;
+
+    padding:0;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    justify-content:center;
+
+    color:var(--gold);
+
+    cursor:pointer;
+
+    transition:
+        transform .25s ease,
+        opacity .25s ease;
+
+}
+
+
+.back-btn span{
+
+    font-family:serif;
+
+    font-size:25px;
+
+    line-height:20px;
+
+}
+
+
+.back-btn small{
+
+    margin-top:3px;
+
+    font-family:Inter,sans-serif;
+
+    font-size:9px;
+
+    font-weight:500;
+
+    letter-spacing:1.5px;
+
+    text-transform:lowercase;
+
+    color:var(--sub);
+
+}
+
+
+.back-btn:hover{
+
+    transform:translateY(-2px);
+
+}
+
+
+.back-btn:active{
+
+    transform:scale(.90);
+
+}
+
+/* =========================
+   WELCOME BACK
+========================= */
+
+.welcome-back{
+
+    position:absolute;
+
+    left:24px;
+
+    bottom:22px;
+
+}
+
+/* =========================
+   STORY BACK
+========================= */
+
+.story-back{
+
+    position:relative;
+
+    flex-shrink:0;
+
+    margin-left:auto;
+
+}
+   
+
+
+/* =========================
+   HIDDEN NAVIGATION
+========================= */
+
+.back-btn.hidden{
+
+    opacity:0;
+
+    visibility:hidden;
+
+    pointer-events:none;
+
+}
+
+
+.reply-btn{
+
+flex:1;
+
+height:54px;
+
+background:
+
+rgba(255,250,241,.45);
+
+border:2px solid rgba(132,105,64,.35);
+
+border-radius:999px;
+
+color:var(--text);
+
+font-size:16px;
+
+text-align:left;
+
+padding-left:22px;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+
+.reply-btn:hover{
+
+border-color:var(--gold);
+
+background:rgba(255,250,241,.75);
+
+}
+
+
+/* =========================
+   REAL SVG HEART
+========================= */
+
+.heart-btn{
+
+width:54px;
+
+height:54px;
+
+border:none;
+
+background:none;
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+cursor:pointer;
+
+padding:0;
+
+}
+
+
+.heart-icon{
+
+width:31px;
+
+height:31px;
+
+margin:0;
+
+fill:transparent;
+
+stroke:var(--text);
+
+stroke-width:1.7;
+
+stroke-linejoin:round;
+
+transition:
+
+fill .18s ease,
+
+stroke .18s ease,
+
+transform .22s cubic-bezier(.22,1,.36,1);
+
+}
+
+
+.heart-btn.liked .heart-icon{
+
+fill:#A73542;
+
+stroke:#A73542;
+
+transform:scale(1.16);
+
+}
+
+
+.heart-btn:active .heart-icon{
+
+transform:scale(.90);
+
+}
+
+
+/* =========================
+   STORY TUTORIAL
+========================= */
+
+.tutorial-overlay{
+
+position:fixed;
+
+inset:0;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+background:rgba(52,43,37,.45);
+
+backdrop-filter:blur(8px);
+
+-webkit-backdrop-filter:blur(8px);
+
+opacity:0;
+
+visibility:hidden;
+
+pointer-events:none;
+
+transition:
+opacity .4s ease,
+visibility .4s ease;
+
+z-index:9999;
+
+}
+
+
+.tutorial-overlay.show{
+
+opacity:1;
+
+visibility:visible;
+
+pointer-events:auto;
+
+}
+
+
+/* =========================
+   TUTORIAL CARD
+========================= */
+
+.tutorial-card{
+
+width:min(88%,360px);
+
+padding:28px;
+
+background:
+
+linear-gradient(
+145deg,
+#FBF5EA,
+#F2E9DA
+);
+
+border:1px solid var(--gold);
+
+border-radius:24px;
+
+box-shadow:
+
+0 25px 80px rgba(61,48,37,.28),
+
+0 0 0 1px rgba(194,161,91,.16),
+
+0 0 35px rgba(194,161,91,.16);
+
+transform:translateY(25px) scale(.96);
+
+transition:
+transform .4s cubic-bezier(.22,1,.36,1);
+
+}
+
+
+.tutorial-overlay.show .tutorial-card{
+
+transform:translateY(0) scale(1);
+
+}
+
+
+/* =========================
+   TUTORIAL TEXT
+========================= */
+
+.tutorial-card h2{
+
+color:var(--text);
+
+font-family:Poppins,sans-serif;
+
+font-size:24px;
+
+margin-bottom:18px;
+
+}
+
+
+.tutorial-card p{
+
+color:#756A60;
+
+font-size:15px;
+
+line-height:1.8;
+
+}
+
+
+.tutorial-card strong{
+
+color:var(--text-dark);
+
+}
+
+
+/* =========================
+   TUTORIAL BUTTON
+========================= */
+
+.tutorial-card button{
+
+margin-top:28px;
+
+width:100%;
+
+height:54px;
+
+background:
+
+linear-gradient(
+145deg,
+#403039,
+#30242D
+);
+
+border:1px solid var(--gold);
+
+border-radius:16px;
+
+color:#FFFDF8;
+
+font-size:16px;
+
+font-weight:600;
+
+cursor:pointer;
+
+transition:.3s;
+
+box-shadow:
+
+0 8px 20px rgba(64,48,42,.16);
+
+}
+
+
+.tutorial-card button:hover{
+
+box-shadow:
+
+0 0 22px rgba(194,161,91,.30),
+
+0 10px 25px rgba(64,48,42,.18);
+
+}
+
+
+/* =========================
+   TEMPORARY FEED SCREEN
+========================= */
+
+.feed-screen{
+
+position:fixed;
+
+inset:0;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+background:
+
+radial-gradient(
+circle at center,
+#F3EBDD 0%,
+#E9E0D0 45%,
+#DED4C3 100%
+);
+
+opacity:0;
+
+visibility:hidden;
+
+pointer-events:none;
+
+transition:
+opacity .6s ease,
+visibility .6s ease;
+
+z-index:5000;
+
+}
+
+
+.feed-screen.show{
+
+opacity:1;
+
+visibility:visible;
+
+pointer-events:auto;
+
+}
+
+
+/* =========================
+   LARGE FEED CARD
+========================= */
+
+.feed-card{
+
+width:92vw;
+height:calc(100vh - 50px);
+max-width:700px;
+
+padding:70px 50px;
+
+background:
+
+linear-gradient(
+145deg,
+#FBF7EF,
+#F3EBDD
+);
+
+border-radius:32px;
+
+border:1px solid var(--gold);
+
+box-shadow:
+
+0 35px 90px rgba(65,45,30,.20),
+
+0 0 0 1px rgba(201,168,106,.18),
+
+0 0 55px rgba(194,161,91,.14),
+
+0 18px 45px rgba(65,45,30,.12);
+
+display:flex;
+
+flex-direction:column;
+
+align-items:center;
+
+justify-content:center;
+
+text-align:center;
+
+}
+
+
+/* =========================
+   FEED LOGO
+========================= */
+
+.feed-logo svg{
+
+width:120px;
+
+height:120px;
+
+margin-bottom:28px;
+
+}
+
+
+.feed-logo path{
+
+fill:none;
+
+stroke:#3C2637;
+
+stroke-width:5;
+
+stroke-linecap:round;
+
+stroke-linejoin:round;
+
+}
+
+
+.feed-logo line{
+
+stroke:#C5A15B;
+
+stroke-width:4;
+
+}
+
+
+.feed-logo text{
+
+fill:#3C2637;
+
+font-size:34px;
+
+font-family:'Cinzel',serif;
+
+font-weight:700;
+
+}
+
+
+.feed-card h1{
+
+margin:0;
+
+opacity:1;
+
+animation:none;
+
+color:#3C2637;
+
+font-size:42px;
+
+letter-spacing:9px;
+
+}
+
+
+.feed-card p{
+
+margin-top:22px;
+
+opacity:1;
+
+animation:none;
+
+color:#807466;
+
+font-size:18px;
+
+letter-spacing:.5px;
+
+}
+
+
+/* =========================
+   MOBILE FEED
+========================= */
+
+@media (max-width:600px){
+
+    .feed-card{
+
+        width:92%;
+
+        min-height:72vh;
+
+        padding:55px 28px;
+
+        border-radius:30px;
+
+    }
+
+
+    .feed-logo svg{
+
+        width:105px;
+
+        height:105px;
+
+        margin-bottom:24px;
+
+    }
+
+
+    .feed-card h1{
+
+        font-size:34px;
+
+        letter-spacing:7px;
+
+    }
+
+
+    .feed-card p{
+
+        font-size:16px;
+
+    }
+
+}
+
+.invitation-panel {
+    width: 100%;
+    max-width: 320px;
+    margin: 18px auto 0;
+    padding: 20px;
+    box-sizing: border-box;
+    border: 1px solid rgba(173, 139, 91, 0.35);
+    border-radius: 18px;
+    background: rgba(255, 252, 246, 0.96);
+    text-align: left;
+}
+
+.invitation-panel[hidden] {
+    display: none;
+}
+
+.invitation-panel label {
+    display: block;
+    margin-bottom: 9px;
+    color: #78634f;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.invitation-panel input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #dfd2c0;
+    border-radius: 10px;
+    background: #fffdf9;
+    color: #51463d;
+    font: inherit;
+    outline: none;
+}
+
+.invitation-panel input:focus {
+    border-color: #b18a59;
+    box-shadow: 0 0 0 3px rgba(177, 138, 89, 0.12);
+}
+
+.invitation-panel button {
+    width: 100%;
+    margin-top: 12px;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: #a98a65;
+    color: #fffdf9;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#invitationMessage {
+    margin: 10px 0 0;
+    font-size: 10px;
+    line-height: 1.5;
+    color: #78634f;
+}
+
+
+
+/* Invitation code input + eye toggle */
+
+.invitation-panel .invitation-input-wrap {
+    position: relative;
+    display: block;
+    width: 100%;
+}
+
+.invitation-panel .invitation-input-wrap input {
+    display: block;
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 48px 12px 13px;
+    box-sizing: border-box;
+}
+
+.invitation-panel .invitation-input-wrap .eye-toggle {
+    position: absolute;
+    top: 80%;
+    right: 6px;
+    transform: translateY(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 34px;
+    min-width: 34px;
+    height: 34px;
+    min-height: 34px;
+
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: 8px;
+
+    background: transparent;
+    color: #8a7967;
+
+    cursor: pointer;
+    box-shadow: none;
+}
+
+.invitation-panel .invitation-input-wrap .eye-toggle svg {
+    display: block;
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+.invitation-panel .invitation-input-wrap .eye-toggle:hover {
+    background: rgba(169, 138, 101, 0.12);
+}
+
+.invitation-panel .invitation-input-wrap .eye-toggle:focus-visible {
+    outline: 2px solid #a98a65;
+    outline-offset: 2px;
+}

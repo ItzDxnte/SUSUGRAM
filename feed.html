@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>SUSUGRAM — Home</title>
+
+<link rel="preconnect"
+      href="https://fonts.googleapis.com">
+
+<link rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700&display=swap"
+      rel="stylesheet">
+
+<link rel="stylesheet"
+      href="feed.css">
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     TOP HEADER
+========================= -->
+
+<header class="top-header">
+
+        <div class="header-left">
+
+        <div class="susu-mini-logo"
+             id="suLogoTrigger"
+             role="button"
+             tabindex="0"
+             aria-label="SU emblem">
+
+            <span>S</span>
+            <span>U</span>
+
+        </div>
+
+        <h1 id="susugramGateTrigger">SUSUGRAM</h1>
+
+    </div>
+
+
+
+    <div class="header-actions">
+
+        <button
+            class="header-btn"
+            aria-label="Notifications"
+            id="notificationButton">
+
+            <svg viewBox="0 0 24 24">
+
+                <path
+                    d="M18 8
+                       A6 6 0 0 0 6 8
+                       C6 15 3 16 3 18
+                       H21
+                       C21 16 18 15 18 8Z"/>
+
+                <path
+                    d="M10 21
+                       H14"/>
+
+            </svg>
+
+        </button>
+
+
+        <button
+            class="header-btn"
+            aria-label="Messages"
+            id="messagesButton">
+
+            <svg viewBox="0 0 24 24">
+
+                <path
+                    d="M21 11.5
+                       A8.38 8.38 0 0 1
+                       12 20
+                       A8.5 8.5 0 0 1
+                       7.8 18.9
+                       L3 21
+                       L4.5 16.5
+                       A8 8 0 1 1
+                       21 11.5Z"/>
+
+            </svg>
+
+        </button>
+
+    </div>
+
+</header>
+
+
+
+<!-- =========================
+     MAIN FEED
+========================= -->
+
+<main class="feed">
+
+
+<!-- =========================
+     STORIES
+========================= -->
+
+<section class="stories-section">
+
+
+    <!-- SUSU STORIES -->
+
+    <button
+        class="story-item"
+        id="susuStory">
+
+        <div class="story-ring">
+
+            <div class="story-profile">
+
+                <img
+                    src="assets/images/profile.png"
+                    alt="Seoul University">
+
+            </div>
+
+        </div>
+
+        <span>
+            Seoul University
+        </span>
+
+    </button>
+
+
+
+    <!-- ADMIN STORY -->
+
+    <button
+        class="story-item"
+        id="adminStory">
+
+        <div class="story-ring admin-ring">
+
+            <div class="story-profile">
+
+                <img
+                    src="assets/images/admin.png"
+                    alt="Admin">
+
+            </div>
+
+        </div>
+
+        <span>
+            Admin
+        </span>
+
+    </button>
+
+
+</section>
+
+
+
+<!-- =========================
+     POST 1
+========================= -->
+
+<article
+    class="post"
+    id="post-welcome"
+    data-post-id="welcome">
+
+
+    <!-- POST HEADER -->
+
+    <div class="post-header">
+
+        <div class="post-user">
+
+            <div class="post-avatar">
+
+                <img
+                    src="assets/images/profile.png"
+                    alt="Seoul University">
+
+            </div>
+
+
+            <div class="post-user-info">
+
+                <strong>
+                    seoul.university.official
+                </strong>
+
+                <span>
+                    Seoul University
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <button
+            class="more-btn"
+            aria-label="More options">
+
+            •••
+
+        </button>
+
+    </div>
+
+
+
+    <!-- POST IMAGE -->
+
+    <div class="post-media">
+
+        <img class="post-image"
+            src="assets/images/post1.jpg"
+            alt="Welcome to SUSUGRAM">
+
+    </div>
+
+
+
+    <!-- POST ACTIONS -->
+
+    <div class="post-actions">
+
+
+        <div class="left-actions">
+
+            <button
+                class="action-btn like-btn"
+                aria-label="Like">
+
+                <svg viewBox="0 0 24 24">
+
+                    <path
+                        d="M20.84 4.61
+                           A5.5 5.5 0 0 0 13.06 4.6
+                           L12 5.67
+                           L10.94 4.61
+                           A5.5 5.5 0 0 0 3.16 12.39
+                           L12 21.23
+                           L20.84 12.39
+                           A5.5 5.5 0 0 0 20.84 4.61Z"/>
+
+                </svg>
+
+            </button>
+
+
+            <button class="action-btn comment-btn" type="button" aria-label="Comment">
+
+                <svg viewBox="0 0 24 24">
+
+                    <path
+                        d="M21 11.5
+                           A8.38 8.38 0 0 1
+                           12 20
+                           A8.5 8.5 0 0 1
+                           7.8 18.9
+                           L3 21
+                           L4.5 16.5
+                           A8 8 0 1 1
+                           21 11.5Z"/>
+
+                </svg>
+
+            </button>
+
+
+            <button
+                class="action-btn"
+                aria-label="Share">
+
+                <svg viewBox="0 0 24 24">
+
+                    <path
+                        d="M22 2
+                           L11 13"/>
+
+                    <path
+                        d="M22 2
+                           L15 22
+                           L11 13
+                           L2 9
+                           Z"/>
+
+                </svg>
+
+            </button>
+
+        </div>
+
+
+        <button
+            class="action-btn save-btn"
+            aria-label="Save">
+
+            <svg viewBox="0 0 24 24">
+
+                <path
+                    d="M6 3
+                       H18
+                       V21
+                       L12 17
+                       L6 21
+                       Z"/>
+
+            </svg>
+
+        </button>
+
+    </div>
+
+
+
+    <!-- LIKE COUNT -->
+
+    <div class="likes">
+
+        <strong id="likes1">
+            127
+        </strong>
+        likes
+
+    </div>
+
+
+
+    <!-- CAPTION -->
+
+    <div class="caption">
+
+        <strong>
+            seoul.university.official
+        </strong>
+
+        <span>
+            Welcome to SUSUGRAM — the official Seoul University platform.
+            Your campus journey begins here.
+        </span>
+
+    </div>
+
+
+
+    <button class="comments-link" type="button">View all comments</button>
+
+
+
+    <div class="post-date">
+
+        NOVEMBER 2026
+
+    </div>
+
+</article>
+
+
+
+<!-- =========================
+     POST 2
+========================= -->
+
+<article
+    class="post"
+    id="post-admin-welcome"
+    data-post-id="admin-welcome">
+
+
+    <!-- POST HEADER -->
+
+    <div class="post-header">
+
+        <div class="post-user">
+
+            <div class="post-avatar">
+
+                <img
+                    src="assets/images/admin.png"
+                    alt="Admin">
+
+            </div>
+
+
+            <div class="post-user-info">
+
+                <strong>
+                    susu.admin
+                </strong>
+
+                <span>
+                    Seoul University Administration
+
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <button
+            class="more-btn"
+            aria-label="More options">
+
+            •••
+
+        </button>
+
+    </div>
+
+
+
+    <!-- POST IMAGE -->
+
+    <div class="post-media">
+
+        <img class="post-image"
+            src="assets/images/post2.jpg"
+            alt="Welcome from Admin">
+
+    </div>
+
+
+
+    <!-- POST ACTIONS -->
+
+    <div class="post-actions">
+
+        <div class="left-actions">
+
+            <button
+                class="action-btn like-btn"
+                aria-label="Like">
+
+                <svg viewBox="0 0 24 24">
+
+                    <path
+                        d="M20.84 4.61
+                           A5.5 5.5 0 0 0 13.06 4.6
+                           L12 5.67
+                           L10.94 4.61
+                           A5.5 5.5 0 0 0 3.16 12.39
+                           L12 21.23
+                           L20.84 12.39
+                           A5.5 5.5 0 0 0 20.84 4.61Z"/>
+
+                </svg>
+
+            </button>
+
+
+            <button class="action-btn comment-btn" type="button" aria-label="Comment">
+
+                <svg viewBox="0 0 24 24">
+
+                    <path
+                        d="M21 11.5
+                           A8.38 8.38 0 0 1
+                           12 20
+                           A8.5 8.5 0 0 1
+                           7.8 18.9
+                           L3 21
+                           L4.5 16.5
+                           A8 8 0 1 1
+                           21 11.5Z"/>
+
+                </svg>
+
+            </button>
+
+
+            <button
+                class="action-btn"
+                aria-label="Share">
+
+                <svg viewBox="0 0 24 24">
+
+                    <path
+                        d="M22 2
+                           L11 13"/>
+
+                    <path
+                        d="M22 2
+                           L15 22
+                           L11 13
+                           L2 9
+                           Z"/>
+
+                </svg>
+
+            </button>
+
+        </div>
+
+
+        <button
+            class="action-btn save-btn"
+            aria-label="Save">
+
+            <svg viewBox="0 0 24 24">
+
+                <path
+                    d="M6 3
+                       H18
+                       V21
+                       L12 17
+                       L6 21
+                       Z"/>
+
+            </svg>
+
+        </button>
+
+    </div>
+
+
+
+    <div class="likes">
+
+        <strong id="likes2">
+            84
+        </strong>
+        likes
+
+    </div>
+
+
+
+    <div class="caption">
+
+        <strong>
+            susu.admin
+        </strong>
+
+        <span>
+            A warm welcome from the person behind Seoul University.
+            I'm glad you're here. Your story at SUSU starts with you joining us.
+        </span>
+
+    </div>
+
+
+
+    <button class="comments-link" type="button">View all comments</button>
+
+
+
+    <div class="post-date">
+
+        NOVEMBER 2026
+
+    </div>
+
+</article>
+
+
+</main>
+
+
+
+<!-- =========================
+     BOTTOM NAVIGATION
+========================= -->
+
+<nav class="bottom-nav">
+
+
+    <!-- HOME -->
+
+    <a
+        href="feed.html"
+        class="nav-item active">
+
+        <svg viewBox="0 0 24 24">
+
+            <path
+                d="M3 10.5
+                   L12 3
+                   L21 10.5
+                   V21
+                   H14
+                   V15
+                   H10
+                   V21
+                   H3
+                   Z"/>
+
+        </svg>
+
+        <span>
+            Home
+        </span>
+
+    </a>
+
+
+
+    <!-- DIRECTORY -->
+
+    <a
+        href="directory.html"
+        class="nav-item">
+
+        <svg viewBox="0 0 24 24">
+
+            <rect x="3" y="3"
+                  width="7" height="7"
+                  rx="1"/>
+
+            <rect x="14" y="3"
+                  width="7" height="7"
+                  rx="1"/>
+
+            <rect x="3" y="14"
+                  width="7" height="7"
+                  rx="1"/>
+
+            <rect x="14" y="14"
+                  width="7" height="7"
+                  rx="1"/>
+
+        </svg>
+
+        <span>
+            Directory
+        </span>
+
+    </a>
+
+
+
+    <!-- APPLICATION -->
+
+    <a
+        href="application.html"
+        class="nav-item">
+
+        <svg viewBox="0 0 24 24">
+
+            <path
+                d="M6 3
+                   H15
+                   L19 7
+                   V21
+                   H6
+                   Z"/>
+
+            <path
+                d="M14 3
+                   V8
+                   H19"/>
+
+            <path
+                d="M9 12
+                   H16"/>
+
+            <path
+                d="M9 16
+                   H16"/>
+
+        </svg>
+
+        <span>
+            Application
+        </span>
+
+    </a>
+
+
+
+    <!-- INBOX -->
+
+    <a
+        href="inbox.html"
+        class="nav-item">
+
+        <svg viewBox="0 0 24 24">
+
+            <path
+                d="M3 5
+                   H21
+                   V19
+                   H3
+                   Z"/>
+
+            <path
+                d="M3 7
+                   L12 14
+                   L21 7"/>
+
+        </svg>
+
+        <span>
+            Inbox
+        </span>
+
+    </a>
+
+
+
+    <!-- PROFILE -->
+
+    <a
+        href="profile.html"
+        class="nav-item">
+
+        <svg viewBox="0 0 24 24">
+
+            <circle
+                cx="12"
+                cy="8"
+                r="4"/>
+
+            <path
+                d="M4 21
+                   C4 16
+                   8 13
+                   12 13
+                   C16 13
+                   20 16
+                   20 21"/>
+
+        </svg>
+
+        <span>
+            Profile
+        </span>
+
+    </a>
+
+
+</nav>
+
+
+
+<!-- ========================= COMMENTS DRAWER ========================= -->
+<div class="interaction-overlay" id="commentsOverlay" aria-hidden="true" hidden>
+  <section class="comments-drawer" role="dialog" aria-modal="true" aria-labelledby="commentsTitle">
+    <div class="drawer-handle"></div>
+
+    <header class="drawer-header">
+      <div>
+        <p class="drawer-eyebrow">SEOUL UNIVERSITY</p>
+        <h2 id="commentsTitle">Comments</h2>
+      </div>
+      <button class="modal-close" id="closeCommentsButton" type="button" aria-label="Close comments">&times;</button>
+    </header>
+
+    <div class="comments-note">
+      <span class="note-mark">SU</span>
+      <div>
+        <strong>A note from SUSU</strong>
+        <p>You're welcome to join the conversation. Comments are public and can be seen by anyone visiting this post. Please keep them respectful and follow the university rules.</p>
+      </div>
+    </div>
+
+    <div class="comments-summary">
+      <span id="commentsCount">0 comments</span>
+      <span>PUBLIC DISCUSSION</span>
+    </div>
+
+    <div class="comments-list" id="commentsList" aria-live="polite">
+      <div class="comments-empty" id="commentsEmpty">
+        <span class="empty-comment-mark">SU.</span>
+        <strong>The conversation starts here.</strong>
+        <p>Be the first to leave a comment on this post.</p>
+      </div>
+    </div>
+
+    <div class="comment-entry-area">
+      <div class="comment-identity" id="commentIdentity" hidden>
+        <span class="identity-avatar" id="commentIdentityAvatar">S</span>
+        <span id="commentIdentityName">Your display name</span>
+        <button id="changeDisplayNameButton" type="button">Change</button>
+      </div>
+
+      <button class="add-comment-trigger" id="addCommentButton" type="button">
+        <span>Add a comment...</span>
+        <span class="entry-arrow">&rarr;</span>
+      </button>
+
+      <div class="comment-composer" id="commentComposer" hidden>
+        <label class="sr-only" for="commentInput">Write your comment</label>
+        <textarea id="commentInput" rows="2" maxlength="1000" placeholder="Write something thoughtful..." required></textarea>
+        <div class="composer-footer">
+          <span>Keep it kind. Keep it SUSU.</span>
+          <button id="submitCommentButton" type="button" disabled>Post comment</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ========================= DISPLAY NAME MODAL ========================= -->
+<div class="modal-overlay" id="displayNameModal" aria-hidden="true" hidden>
+  <section class="susu-modal" role="dialog" aria-modal="true" aria-labelledby="displayNameTitle">
+    <button class="modal-close modal-close-corner" id="cancelNameButton" type="button" aria-label="Close">&times;</button>
+
+    <span class="modal-emblem">SU.</span>
+    <p class="modal-eyebrow">BE PART OF THE CONVERSATION</p>
+    <h2 id="displayNameTitle">What should we call you?</h2>
+    <p class="modal-description">Use your RP nickname. If you have a role or face claim in SUSU, you can include it too.</p>
+
+    <label for="displayNameInput">Display name</label>
+    <input id="displayNameInput" type="text" maxlength="50" placeholder="e.g. Dante (Jungkook)" autocomplete="nickname">
+    <p class="input-hint">Example: Dante (Jungkook) </p>
+    <p class="input-error" id="displayNameError" role="alert" hidden>Please enter a display name to continue.</p>
+
+    <button class="modal-primary" id="continueNameButton" type="button">Continue</button>
+    <button class="modal-secondary" id="cancelNameTextButton" type="button">Cancel</button>
+  </section>
+</div>
+
+<!-- ========================= CONFIRM DISPLAY NAME ========================= -->
+<div class="modal-overlay" id="confirmDisplayNameModal" aria-hidden="true" hidden>
+  <section class="susu-modal confirm-name-modal" role="dialog" aria-modal="true" aria-labelledby="confirmNameTitle">
+    <span class="modal-emblem">SU.</span>
+    <p class="modal-eyebrow">JUST TO CONFIRM</p>
+    <h2 id="confirmNameTitle">Use this display name?</h2>
+    <p class="modal-description">This is how your name will appear beside your public comments.</p>
+
+    <div class="name-preview">
+      <span class="identity-avatar" id="displayNamePreviewAvatar">D</span>
+      <div>
+        <strong id="displayNamePreview">Dante (Jungkook)</strong>
+        <span>Comment display name</span>
+      </div>
+    </div>
+
+    <button class="modal-primary" id="acceptNameButton" type="button">Confirm name</button>
+    <button class="modal-secondary" id="changeNameButton" type="button">Change name</button>
+  </section>
+</div>
+
+<!-- ========================= DOWNLOAD CONFIRMATION ========================= -->
+<div class="modal-overlay" id="downloadModal" aria-hidden="true" hidden>
+  <section class="susu-modal download-modal" role="dialog" aria-modal="true" aria-labelledby="downloadTitle">
+    <span class="modal-emblem download-emblem">
+      <svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3v12m-5-5 5 5 5-5"/>
+        <path d="M5 17v3h14v-3"/>
+      </svg>
+    </span>
+    <p class="modal-eyebrow">KEEP THIS MOMENT</p>
+    <h2 id="downloadTitle">Save this image?</h2>
+    <p class="modal-description">Save this SUSUGRAM post to your gallery so you can view it later or share it with your groups and status.</p>
+
+    <button class="modal-primary" id="confirmDownloadButton" type="button">Save image</button>
+    <button class="modal-secondary" id="cancelDownloadButton" type="button">Cancel</button>
+  </section>
+</div>
+
+
+
+<!-- =========================
+     STORY VIEWER
+========================= -->
+
+<div
+    class="story-viewer"
+    id="storyViewer">
+
+    <div class="story-viewer-card">
+
+
+        <button
+            class="story-close"
+            id="storyClose">
+
+            ×
+
+        </button>
+
+
+        <div class="story-viewer-progress">
+
+            <span id="storyProgress"></span>
+
+        </div>
+
+
+        <div
+            class="story-viewer-media"
+            id="storyViewerMedia">
+
+        </div>
+
+
+        <div class="story-viewer-content">
+
+            <div class="story-viewer-small"
+                 id="viewerSmall">
+
+                Welcome to
+
+            </div>
+
+
+            <h2 id="viewerTitle">
+
+                SUSUGRAM
+
+            </h2>
+
+
+            <div class="viewer-divider"></div>
+
+
+            <p id="viewerDescription">
+
+                Discover Seoul University
+                one Story at a time.
+
+            </p>
+
+        </div>
+
+
+        <div class="story-viewer-actions">
+
+            <button
+                class="viewer-message">
+
+                Send message
+
+            </button>
+
+
+            <button
+                class="viewer-heart"
+                id="viewerNext"
+                aria-label="Next story">
+
+                <svg viewBox="0 0 24 24">
+
+                    <path
+                        d="M20.84 4.61
+                           A5.5 5.5 0 0 0 13.06 4.6
+                           L12 5.67
+                           L10.94 4.61
+                           A5.5 5.5 0 0 0 3.16 12.39
+                           L12 21.23
+                           L20.84 12.39
+                           A5.5 5.5 0 0 0 20.84 4.61Z"/>
+
+                </svg>
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================
+     DELETE COMMENT CONFIRMATION
+========================= -->
+
+<div
+    class="modal-overlay"
+    id="deleteCommentModal"
+    hidden
+    aria-hidden="true">
+
+    <section
+        class="delete-comment-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="deleteCommentTitle"
+        aria-describedby="deleteCommentDescription">
+
+        <div class="delete-modal-heading">
+
+            <div class="delete-modal-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                    <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/>
+                </svg>
+            </div>
+
+            <div class="delete-modal-heading-text">
+                <span class="delete-modal-eyebrow">
+                    SEOUL UNIVERSITY
+                </span>
+
+                <h2 id="deleteCommentTitle">
+                    Delete comment?
+                </h2>
+            </div>
+
+        </div>
+
+        <div class="delete-modal-divider"></div>
+
+        <p id="deleteCommentDescription">
+            This comment will be removed from your discussion.
+            This action cannot be undone.
+        </p>
+
+        <div class="delete-modal-actions">
+
+            <button
+                type="button"
+                class="delete-modal-keep"
+                id="keepCommentButton">
+                Keep comment
+            </button>
+
+            <button
+                type="button"
+                class="delete-modal-confirm"
+                id="confirmDeleteCommentButton">
+                Delete comment
+            </button>
+
+        </div>
+
+        <span class="delete-modal-footer">
+            SUSUGRAM · PUBLIC DISCUSSION
+        </span>
+
+    </section>
+
+</div>
+
+
+
+<script type="module" src="firebase-db.js"></script>
+<script src="feed.js"></script>
+
+</body>
+
+
+</html>
