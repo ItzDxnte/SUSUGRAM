@@ -105,24 +105,27 @@ function syncVicePrincipalAvailability() {
         }
     }
 
-    function collectAnswers() {
-        const answers = {};
-        const fields = form.querySelectorAll("input, textarea, select");
+      function collectAnswers() {
+      const answers = {};
+      const fields = form.querySelectorAll("input, textarea, select");
 
-        fields.forEach((field) => {
-            if (!field.name || field.type === "checkbox") return;
-            if (field.closest(".hidden")) return;
-            if (field.disabled) return;
+      fields.forEach((field) => {
+          if (!field.name || field.type === "checkbox") return;
+          if (field.disabled) return;
+          // Skip fields inside a hidden conditional box (e.g., unused branch questions),
+          // while still collecting answers from inactive form sections.
+          if (field.closest(".conditional-box.hidden") || field.closest(".field.hidden")) return;
 
-            answers[field.name] = field.value.trim();
-        });
+          answers[field.name] = field.value.trim();
+      });
 
-        answers.route = route;
-        answers.placement = $("placement").value;
-        answers.conditionalValues = { ...conditionalValues };
+      answers.route = route;
+      answers.placement = $("placement").value;
+      answers.conditionalValues = { ...conditionalValues };
 
-        return answers;
-    }
+      return answers;
+  }
+
 
     function showOnly(panel) {
         [
