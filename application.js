@@ -20,6 +20,52 @@
     let currentAnswers = {};
     let draft = {};
     let readOnlyMode = false;
+const MAX_VICE_PRINCIPALS = 2;
+
+function getApprovedVicePrincipalCount() {
+    try {
+        const list = JSON.parse(localStorage.getItem("susu_admin_applications_v1") || "[]");
+        if (!Array.isArray(list)) return 0;
+        return list.filter((app) => {
+            const status = String(app?.status || "").toLowerCase();
+            const placement = app?.placement || app?.answers?.placement || "";
+            return status === "approved" && placement === "Vice-Principal";
+        }).length;
+    } catch {
+        return 0;
+    }
+}
+
+function syncVicePrincipalAvailability() {
+    const select = $("placement");
+    const noteEl = $("vicePrincipalCapNote");
+    if (!select) return;
+
+    const vpOption = [...select.options].find((opt) => opt.value === "Vice-Principal");
+    if (!vpOption) return;
+
+    const approvedCount = getApprovedVicePrincipalCount();
+    const isFull = approvedCount >= MAX_VICE_PRINCIPALS;
+
+    vpOption.disabled = isFull;
+    vpOption.hidden = isFull;
+
+    if (isFull && select.value === "Vice-Principal") {
+        select.value = "";
+        clearConditional();
+    }
+
+    if (noteEl) {
+        if (isFull) {
+            noteEl.textContent = "Vice-Principal positions are currently filled (2/2 selected).";
+            noteEl.classList.remove("hidden");
+        } else {
+            noteEl.textContent = "";
+            noteEl.classList.add("hidden");
+        }
+    }
+}
+
 
     const guidancePanel = $("guidancePanel");
     const applicationWelcome = $("applicationWelcome");
@@ -106,7 +152,7 @@
             $("guideList").innerHTML = `
                 <article class="guide-item">
                     <strong>01 · Check the updated rules</strong>
-                    <p>Please visit your Profile and review the current university rules before continuing.</p>
+                    <p>Please visit our Profile and review the current university rules before continuing.</p>
                 </article>
                 <article class="guide-item">
                     <strong>02 · Share your current details</strong>
@@ -171,7 +217,7 @@
                 </article>
                 <article class="guide-item">
                     <strong>02 · Get familiar with the rules</strong>
-                    <p>Visit your Profile page and read the university rules before submitting an application.</p>
+                    <p>Visit our Profile page and read the university rules before submitting an application.</p>
                 </article>
                 <article class="guide-item">
                     <strong>03 · Please read carefully</strong>
@@ -559,69 +605,77 @@
     });
 
     const questionLabels = {
-        preferredName: "Preferred name",
-        countrySearch: "Country and calling code",
-        phoneNumber: "WhatsApp number",
-        motivation: "Introduction",
-        intendedRole: "Current / intended role",
-        alternativeRoles: "Alternative roles",
-        placement: "Placement",
-        participation: "Participation",
-        availabilityChange: "Availability",
-        priorExperience: "Previous community experience",
-        experienceDetails: "Experience details",
-        adminThoughts: "Thoughts for Administration"
-    };
+    preferredName: "1. Preferred name",
+    countrySearch: "2a. Country and calling code",
+    phoneNumber: "2b. WhatsApp number",
+    motivation: route === "existing"
+        ? "3. What has kept you connected to Seoul University?"
+        : "3. What made you interested in applying to Seoul University?",
+    intendedRole: route === "existing"
+        ? "4. Current role at Seoul University"
+        : "4. Intended role",
+    alternativeRoles: "5. Alternative roles",
+    placement: "6. Placement",
+    participation: "7. Participation",
+    availabilityChange: "7. Availability change",
+    priorExperience: "8. Previous community experience",
+    experienceDetails: "8a. Experience details",
+    adminThoughts: "8. Thoughts / suggestions for Administration"
+};
 
-    function addReviewItem(container, label, value) {
-        const item = document.createElement("dl");
-        item.className = "review-item";
+const conditionalLabels = {
+    subjectOne: "Preferred teaching subject 1",
+    subjectTwo: "Preferred teaching subject 2",
+    assistantProfessor: "Assistant Professor interest",
+    assistantSubjectOne: "Assistant teaching subject 1",
+    assistantSubjectTwo: "Assistant teaching subject 2"
+};
 
-        const dt = document.createElement("dt");
-        dt.textContent = label;
+function addReviewItem(container, label, value) {
+    const item = document.createElement("dl");
+    item.className = "review-item";
 
-        const dd = document.createElement("dd");
-        dd.textContent = value || "Not provided";
+    const dt = document.createElement("dt");
+    dt.textContent = label;
 
-        item.append(dt, dd);
-        container.appendChild(item);
-    }
+    const dd = document.createElement("dd");
+    dd.textContent = value || "Not provided";
 
-    function showReview() {
-        const container = $("reviewAnswers");
-        container.replaceChildren();
+    item.append(dt, dd);
+    container.appendChild(item);
+}
 
-        Object.entries(questionLabels).forEach(([key, label]) => {
-            if (key === "participation" && route === "existing") return;
-            if (key === "availabilityChange" && route === "new") return;
-            if (key === "priorExperience" && route === "existing") return;
-            if (key === "experienceDetails" && route === "existing") return;
-            if (key === "adminThoughts" && route === "new") return;
+function showReview() {
+    currentAnswers = collectAnswers();
+    const container = $("reviewAnswers");
+    container.replaceChildren();
 
-            addReviewItem(container, label, currentAnswers[key]);
-        });
+    Object.entries(questionLabels).forEach(([key, label]) => {
+        if (key === "participation" && route === "existing") return;
+        if (key === "availabilityChange" && route === "new") return;
+        if (key === "priorExperience" && route === "existing") return;
+        if (key === "experienceDetails" && route === "existing") return;
+        if (key === "adminThoughts" && route === "new") return;
 
-        const code = (currentAnswers.countrySearch || "").match(/\+(\d{1,4})$/);
-        const fullPhone = code
-            ? `+${code[1]} ${currentAnswers.phoneNumber || ""}`
-            : currentAnswers.phoneNumber || "";
+        addReviewItem(container, label, currentAnswers[key]);
+    });
 
-        addReviewItem(container, "Full WhatsApp number", fullPhone);
+    const code = (currentAnswers.countrySearch || "").match(/\+(\d{1,4})$/);
+    const fullPhone = code && currentAnswers.phoneNumber
+        ? `+${code[1]} ${currentAnswers.phoneNumber}`
+        : currentAnswers.phoneNumber || "";
 
-        Object.entries(conditionalValues).forEach(([key, value]) => {
-            const readable = {
-                subjectOne: "Preferred teaching subject 1",
-                subjectTwo: "Preferred teaching subject 2",
-                assistantProfessor: "Assistant Professor interest",
-                assistantSubjectOne: "Assistant teaching subject 1",
-                assistantSubjectTwo: "Assistant teaching subject 2"
-            }[key] || key;
+    addReviewItem(container, "Full WhatsApp number", fullPhone);
 
-            if (value) addReviewItem(container, readable, value);
-        });
+    Object.entries(conditionalValues).forEach(([key, value]) => {
+        if (value) {
+            addReviewItem(container, conditionalLabels[key] || key, value);
+        }
+    });
 
-        showOnly(reviewPanel);
-    }
+    showOnly(reviewPanel);
+}
+
 
     $("editApplication").addEventListener("click", () => {
         sectionIndex = 0;
@@ -638,7 +692,18 @@
     });
 
     $("confirmSubmission").addEventListener("click", () => {
-        const record = {
+    syncVicePrincipalAvailability();
+    const chosenPlacement = collectAnswers().placement;
+    if (chosenPlacement === "Vice-Principal" && getApprovedVicePrincipalCount() >= MAX_VICE_PRINCIPALS) {
+        $("submitModal").classList.add("hidden");
+        showOnly(formPanel);
+        sectionIndex = 1;
+        updateSection();
+        $("formError").textContent = "Vice-Principal positions are already filled (2/2 approved). Please choose another placement.";
+        return;
+    }
+
+    const record = {
             reference: "SU-" + new Date().getFullYear() + "-" +
                 Math.random().toString(36).slice(2, 8).toUpperCase(),
             submittedAt: new Date().toISOString(),
@@ -726,23 +791,37 @@
     }
 
     function showReadOnlyApplication(record) {
-        showOnly(reviewPanel);
-        setText("statusHeading", "Your submitted application");
+    showOnly(reviewPanel);
+    setText("statusHeading", "Your submitted application");
 
-        const container = $("reviewAnswers");
-        container.replaceChildren();
+    const container = $("reviewAnswers");
+    container.replaceChildren();
 
-        Object.entries(record.answers || {}).forEach(([key, value]) => {
-            if (key === "conditionalValues" || key === "route") return;
-            addReviewItem(container, questionLabels[key] || key, value);
-        });
+    const ans = record.answers || {};
+    Object.entries(questionLabels).forEach(([key, label]) => {
+        if (key === "participation" && record.route === "existing") return;
+        if (key === "availabilityChange" && record.route === "new") return;
+        if (key === "priorExperience" && record.route === "existing") return;
+        if (key === "experienceDetails" && record.route === "existing") return;
+        if (key === "adminThoughts" && record.route === "new") return;
 
-        Object.entries(record.conditionalValues || {}).forEach(([key, value]) => {
-            if (!value) return;
-            addReviewItem(container, key, value);
-        });
+        addReviewItem(container, label, ans[key]);
+    });
 
-        addReviewItem(container, "Application reference", record.reference);
+    const code = (ans.countrySearch || "").match(/\+(\d{1,4})$/);
+    const fullPhone = code && ans.phoneNumber
+        ? `+${code[1]} ${ans.phoneNumber}`
+        : ans.phoneNumber || "";
+    addReviewItem(container, "Full WhatsApp number", fullPhone);
+
+    const cond = Object.assign({}, ans.conditionalValues || {}, record.conditionalValues || {});
+    Object.entries(cond).forEach(([key, value]) => {
+        if (!value) return;
+        addReviewItem(container, conditionalLabels[key] || key, value);
+    });
+
+    addReviewItem(container, "Application reference", record.reference);
+
 
         $("openSubmitConfirmation").classList.add("hidden");
         $("editApplication").textContent = "Return to application status";
@@ -788,9 +867,17 @@
     }
 
     function initialize() {
-        setupGuidance();
+            setupGuidance();
+    syncVicePrincipalAvailability();
 
-        const existingRecord = readRecord();
+    if (window.SUSU_CLOUD && typeof window.SUSU_CLOUD.fetchCloudApplications === "function") {
+        window.SUSU_CLOUD.fetchCloudApplications()
+            .then(() => syncVicePrincipalAvailability())
+            .catch(() => {});
+    }
+
+    const existingRecord = readRecord();
+
 
         if (existingRecord) {
             showAlreadySubmitted(existingRecord);

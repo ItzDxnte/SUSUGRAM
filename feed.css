@@ -55,7 +55,7 @@ body{
 
     font-family:Inter,sans-serif;
 
-    padding-bottom:100px;
+    padding-bottom:84px;
 
 }
 
@@ -387,6 +387,13 @@ body{
     margin-bottom:18px;
 
 }
+
+.feed .post:last-child{
+
+    margin-bottom:0;
+
+}
+
 
 
 /* =========================
@@ -760,7 +767,7 @@ body{
 
 .post-date{
 
-    padding:8px 16px 18px;
+    padding:8px 16px 12px;
 
     color:#9A8E81;
 

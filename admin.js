@@ -85,13 +85,15 @@
         const cloud = window.SUSU_CLOUD;
         if (!cloud) return;
         try {
-            await Promise.all([
-                cloud.fetchGlobalStats(),
-                cloud.fetchCloudApplications(),
-                cloud.fetchCloudDirectoryRoles(),
-                cloud.fetchCloudLikes(),
-                cloud.fetchCloudActivityLogs()
-            ]);
+                    await Promise.all([
+            cloud.fetchGlobalStats(),
+            cloud.fetchCloudApplications(),
+            cloud.fetchCloudDirectoryRoles(),
+            cloud.fetchCloudLikes(),
+            cloud.fetchAllCloudComments(),
+            cloud.fetchCloudActivityLogs()
+        ]);
+
             renderAllAdmin();
             if (selectedAppId) {
                 openApplicationDetail(selectedAppId);
@@ -265,7 +267,16 @@
         $("metricVisits").textContent = String(visits);
         $("metricAppsTotal").textContent = String(apps.length);
         $("metricAppsApproved").textContent = String(approved);
-        $("metricAppsPending").textContent = String(pending);
+            $("metricAppsPending").textContent = String(pending);
+    const vpApproved = apps.filter((a) => {
+        const p = a.placement || a.answers?.placement || "";
+        return a.status === "approved" && p === "Vice-Principal";
+    }).length;
+    if ($("unsentBadge")) {
+        const unsentCount = apps.filter((a) => a.status === "approved" && !a.letterSent).length;
+        $("unsentBadge").textContent = `${unsentCount} pending · VP: ${vpApproved}/2`;
+    }
+
 
         const unsent = apps.filter((a) => a.status === "approved" && !a.letterSent);
         $("unsentBadge").textContent = `${unsent.length} pending`;
@@ -501,13 +512,12 @@
             entries.push(["Full WhatsApp Number", `+${codeMatch[1]} ${ans.phoneNumber}`]);
         }
 
-        Object.entries(APPLICATION_FIELD_LABELS).forEach(([key, label]) => {
-            if (key === "route") return;
-            const val = ans[key];
-            if (typeof val === "string" && val.trim() !== "") {
-                entries.push([label, val]);
-            }
-        });
+            Object.entries(APPLICATION_FIELD_LABELS).forEach(([key, label]) => {
+        if (key === "route") return;
+        const val = ans[key];
+        entries.push([label, typeof val === "string" && val.trim() !== "" ? val : "Not provided"]);
+    });
+
 
         const cond = Object.assign({}, ans.conditionalValues || {}, app.conditionalValues || {});
         Object.entries(CONDITIONAL_FIELD_LABELS).forEach(([key, label]) => {
@@ -889,7 +899,23 @@
     // 5. LIKES & COMMENTS MODERATION
     // =====================================================
     function renderCommunityTab() {
-        const likesMap = readJSON(LIKES_KEY, {});
+    if (window.SUSU_CLOUD && window.SUSU_CLOUD.fetchAllCloudComments && !renderCommunityTab._fetching) {
+        renderCommunityTab._fetching = true;
+        window.SUSU_CLOUD.fetchAllCloudComments()
+            .then(() => {
+                renderCommunityTab._fetching = false;
+                drawCommunityTabContent();
+            })
+            .catch(() => {
+                renderCommunityTab._fetching = false;
+            });
+    }
+    drawCommunityTabContent();
+}
+
+function drawCommunityTabContent() {
+    const likesMap = readJSON(LIKES_KEY, {});
+
         const likesEl = $("likesSummaryList");
         likesEl.replaceChildren();
 
@@ -941,8 +967,9 @@
                         if (window.SUSU_CLOUD && window.SUSU_CLOUD.saveCloudCommentsByPost) {
                             window.SUSU_CLOUD.saveCloudCommentsByPost(postId, freshMap[postId]).catch(() => {});
                         }
-                        addActivityLog("Comment Deleted", `Removed comment by "${c.name || "Visitor"}" on ${postId}.`);
-                        renderCommunityTab();
+                                                addActivityLog("Comment Deleted", `Removed comment by "${c.name || "Visitor"}" on ${postId}.`);
+                        drawCommunityTabContent();
+
                     }
                 });
                 card.appendChild(delBtn);

@@ -342,6 +342,20 @@ async function fetchCloudCommentsByPost(postId) {
   return list;
 }
 
+async function fetchAllCloudComments() {
+  await ensureAnonAuth();
+  const snap = await getDocs(collection(db, "postComments"));
+  const all = readLocal(LOCAL_KEYS.comments, {});
+  snap.forEach((d) => {
+    const data = d.data() || {};
+    const postId = data.postId || d.id;
+    all[postId] = Array.isArray(data.items) ? data.items : [];
+  });
+  writeLocal(LOCAL_KEYS.comments, all);
+  return all;
+}
+
+
 async function saveCloudCommentsByPost(postId, items) {
   await ensureAnonAuth();
   await setDoc(doc(db, "postComments", postId), {
@@ -392,6 +406,7 @@ window.SUSU_CLOUD = {
   fetchCloudLikes,
   setCloudPostLikeCount,
   fetchCloudCommentsByPost,
+  fetchAllCloudComments,
   saveCloudCommentsByPost,
   pushCloudActivityLog,
   fetchCloudActivityLogs,

@@ -42,7 +42,7 @@ const profilePosts = [
         id: "profile-divider1-3",
         type: "image",
         media: ["assets/images/divider1-1.png"],
-        caption: "Seoul University · Banner Divider (3/3)",
+        caption: "Seoul University · And every chapter has its own rules. (3/3)",
         liked: false,
         likeCount: 0
     },
@@ -50,7 +50,7 @@ const profilePosts = [
         id: "profile-divider1-2",
         type: "image",
         media: ["assets/images/divider1-2.png"],
-        caption: "Seoul University · Banner Divider (2/3)",
+        caption: "Seoul University · Every beginning has its foundation. (2/3)",
         liked: false,
         likeCount: 0
     },
@@ -58,7 +58,7 @@ const profilePosts = [
         id: "profile-divider1-1",
         type: "image",
         media: ["assets/images/divider1-3.png"],
-        caption: "Seoul University · Banner Divider (1/3)",
+        caption: "Seoul University · Every story has a beginning. (1/3)",
         liked: false,
         likeCount: 0
     },
@@ -68,7 +68,7 @@ const profilePosts = [
         id: "profile-rulebook-vol2",
         type: "carousel",
         media: buildSlideList("vol2", 15, "png"),
-        caption: "Seoul University Rulebook — Volume II (15/15)",
+        caption: "Seoul University Rulebook — <b>Volume II </b>(15/15)",
         liked: false,
         likeCount: 0
     },
@@ -76,7 +76,7 @@ const profilePosts = [
         id: "profile-rulebook-vol1",
         type: "carousel",
         media: buildSlideList("vol1", 11, "png"),
-        caption: "Seoul University Rulebook — Volume I (11/11)",
+        caption: "Seoul University Rulebook — <b>Volume I </b> (11/11)",
         liked: false,
         likeCount: 0
     },
@@ -84,7 +84,7 @@ const profilePosts = [
         id: "profile-introduction",
         type: "carousel",
         media: buildSlideList("intro", 15, "png"),
-        caption: "Welcome to Seoul University — Introduction (15/15)",
+        caption: "Before you step in, know what holds us together. The final piece of <b>our introduction.</b> (15/15)",
         liked: false,
         likeCount: 0
     },
@@ -94,7 +94,7 @@ const profilePosts = [
         id: "profile-divider2-3",
         type: "image",
         media: ["assets/images/divider2-1.png"],
-        caption: "Seoul University · Campus Divider (3/3)",
+        caption: "Seoul University · Carried into everything that comes next. (3/3)",
         liked: false,
         likeCount: 0
     },
@@ -102,7 +102,7 @@ const profilePosts = [
         id: "profile-divider2-2",
         type: "image",
         media: ["assets/images/divider2-2.png"],
-        caption: "Seoul University · Campus Divider (2/3)",
+        caption: "Seoul University · Defined by the memories we made. (2/3)",
         liked: false,
         likeCount: 0
     },
@@ -110,7 +110,7 @@ const profilePosts = [
         id: "profile-divider2-1",
         type: "image",
         media: ["assets/images/divider2-3.png"],
-        caption: "Seoul University · Campus Divider (1/3)",
+        caption: "Seoul University · Rooted in our beginnings. (1/3)",
         liked: false,
         likeCount: 0
     },
@@ -121,7 +121,7 @@ const profilePosts = [
         type: "reel",
         media: "assets/images/reel1.mp4",
         poster: "assets/images/reel-cover.jpg",
-        caption: "A little moment from Seoul University.",
+        caption: "A little glimpse of a world called Seoul University — a collection of laughter, events, shared moments and memories that will forever hold a <i>special place</i> in our story.",
         liked: false,
         likeCount: 0
     },
@@ -133,7 +133,7 @@ const profilePosts = [
             "assets/images/post2.png",
             "assets/images/post2-slide2.png"
         ],
-        caption: "A new chapter begins at Seoul University.",
+        caption: "An introduction to the administration (add-mean), the vision, and the person behind Seoul University. <b><i>@itzdxnte on WhatsApp</i></b>",
         liked: false,
         likeCount: 0
     },
@@ -1158,11 +1158,10 @@ function createViewerPost(post, postIndex) {
     );
 
 
-    caption.appendChild(
-        document.createTextNode(
-            " " + post.caption
-        )
-    );
+      const captionTextWrap = document.createElement("span");
+  captionTextWrap.innerHTML = " " + post.caption;
+  caption.appendChild(captionTextWrap);
+
 
 
 
