@@ -582,24 +582,32 @@ function syncVicePrincipalAvailability() {
         updateSection();
     });
 
-    $("confirmAccuracy").addEventListener("change", updateReviewButtonState);
+    
+        $("confirmAccuracy").addEventListener("change", updateReviewButtonState);
     $("confirmFinality").addEventListener("change", updateReviewButtonState);
+    $("confirmRolePolicy").addEventListener("change", updateReviewButtonState);
 
     function updateReviewButtonState() {
         const ready =
             $("confirmAccuracy").checked &&
-            $("confirmFinality").checked;
+            $("confirmFinality").checked &&
+            $("confirmRolePolicy").checked;
 
         $("reviewApplication").disabled = !ready;
         $("nextSection").disabled = false;
     }
 
     $("reviewApplication").addEventListener("click", () => {
-        if (!$("confirmAccuracy").checked || !$("confirmFinality").checked) {
+        if (
+            !$("confirmAccuracy").checked ||
+            !$("confirmFinality").checked ||
+            !$("confirmRolePolicy").checked
+        ) {
             $("formError").textContent =
-                "Please check both confirmation statements before reviewing.";
+                "Please check all three confirmation statements before reviewing.";
             return;
         }
+
 
         if (!validateCurrentSection()) return;
 
