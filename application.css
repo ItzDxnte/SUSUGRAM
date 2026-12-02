@@ -475,6 +475,130 @@ input[type="checkbox"] {
     border-color: var(--danger);
 }
 
+.sr-only-select {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.susu-select {
+    position: relative;
+}
+
+.susu-select-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 15px;
+    border: 1px solid #dfd0bc;
+    border-radius: 12px;
+    background: linear-gradient(180deg, #fffefa 0%, #fbf5eb 100%);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(93, 70, 47, 0.04);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.susu-select-trigger:hover:not(:disabled) {
+    border-color: var(--gold);
+    background: #fffdf9;
+}
+
+.susu-select-trigger:focus-visible,
+.susu-select.open .susu-select-trigger {
+    outline: none;
+    border-color: var(--gold-dark);
+    box-shadow: 0 0 0 3px rgba(168, 135, 93, 0.14);
+}
+
+.susu-select-trigger.is-placeholder {
+    color: var(--muted);
+    font-weight: 400;
+}
+
+.susu-select-trigger.invalid {
+    border-color: var(--danger);
+    box-shadow: 0 0 0 3px rgba(163, 78, 78, 0.1);
+}
+
+.susu-select-chevron {
+    flex: 0 0 auto;
+    color: var(--gold-dark);
+    transition: transform 0.2s ease;
+}
+
+.susu-select.open .susu-select-chevron {
+    transform: rotate(180deg);
+}
+
+.susu-select-menu {
+    position: absolute;
+    top: calc(100% + 7px);
+    left: 0;
+    right: 0;
+    z-index: 40;
+    padding: 6px;
+    border: 1px solid #d9c5ab;
+    border-radius: 14px;
+    background: var(--card);
+    box-shadow: 0 18px 40px rgba(73, 61, 53, 0.14);
+    animation: rise-in 0.18s ease both;
+}
+
+.susu-select-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    padding: 11px 13px;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--ink);
+    font-size: 13px;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.susu-select-option:hover:not(:disabled),
+.susu-select-option:focus-visible:not(:disabled) {
+    outline: none;
+    background: #f7efe2;
+    color: var(--gold-dark);
+}
+
+.susu-select-option.is-selected {
+    background: #f3e8d8;
+    color: var(--gold-dark);
+    font-weight: 600;
+}
+
+.susu-select-option:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.susu-select-check {
+    color: var(--gold-dark);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
 .field small,
 .field-note {
     display: block;

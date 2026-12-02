@@ -351,6 +351,50 @@
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, "");
   }
+  
+    function markCardAsFullyOccupied(card) {
+    if (!card) return;
+    const cardTitle = card.dataset.title || "Group";
+    card.classList.add("full-occupied");
+    delete card.dataset.selectedRole;
+    delete card.dataset.selectedGroup;
+    card.innerHTML = `
+      <header class="card-heading">
+        <div><h2>${escapeHTML(cardTitle)}</h2><p class="card-subtitle">Group record</p></div>
+        <span class="card-count">Fully occupied</span>
+      </header>
+      <div class="card-divider"></div>
+      <div class="occupied-banner">All listed roles are currently occupied.<br>This record is not selectable.</div>
+    `;
+  }
+
+  function getTakenGroupKeys() {
+    const keys = new Set();
+    try {
+      const raw = JSON.parse(localStorage.getItem("susu_directory_taken_groups_v1") || "[]");
+      if (Array.isArray(raw)) {
+        raw.forEach((item) => {
+          const name = typeof item === "string" ? item : item?.group;
+          const k = normalizeGroupKey(name);
+          if (k) keys.add(k);
+        });
+      }
+    } catch {}
+    return keys;
+  }
+
+  function applyTakenGroupsToDirectory() {
+    if (!cardsHost) return;
+    const takenKeys = getTakenGroupKeys();
+    if (!takenKeys.size) return;
+
+    [...cardsHost.querySelectorAll(".role-card")].forEach((card) => {
+      if (takenKeys.has(normalizeGroupKey(card.dataset.title))) {
+        markCardAsFullyOccupied(card);
+      }
+    });
+  }
+
 
   function applyCloudDirectoryRoles(cloudRoles) {
     if (!Array.isArray(cloudRoles) || !cardsHost) return;
@@ -475,6 +519,8 @@
     });
 
     updateResults();
+        applyTakenGroupsToDirectory();
+
   }
 
 
@@ -497,4 +543,24 @@
       })
       .catch(() => {});
   }
+  
+    try {
+    const cachedTaken = JSON.parse(localStorage.getItem("susu_directory_taken_groups_v1") || "null");
+    if (Array.isArray(cachedTaken) && cachedTaken.length) {
+      applyTakenGroupsToDirectory();
+      updateResults();
+    }
+  } catch (e) {}
+
+  if (window.SUSU_CLOUD && window.SUSU_CLOUD.fetchCloudTakenGroups) {
+    window.SUSU_CLOUD.fetchCloudTakenGroups()
+      .then((groups) => {
+        if (Array.isArray(groups) && groups.length) {
+          applyTakenGroupsToDirectory();
+          updateResults();
+        }
+      })
+      .catch(() => {});
+  }
+
 })();

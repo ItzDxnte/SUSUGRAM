@@ -186,6 +186,15 @@
                             <option value="Professor">Professor</option>
                             <option value="Student">Student</option>
                         </select>
+                        
+                                                <div class="susu-select" data-select-for="placement">
+                            <button type="button" class="susu-select-trigger is-placeholder" aria-haspopup="listbox" aria-expanded="false">
+                                <span class="susu-select-label">Choose your placement</span>
+                                <span class="susu-select-chevron" aria-hidden="true">▾</span>
+                            </button>
+                            <div class="susu-select-menu hidden" role="listbox"></div>
+                        </div>
+
                         <button class="button button-outline confirm-placement" type="button" id="confirmPlacement">
                             Confirm Placement
                         </button>
@@ -214,35 +223,42 @@
                         We know everyone has a life beyond the screen, and we respect that. You don't need to be available every day. SUSU should feel like a safe place to belong, not another burden.
                     </div>
 
-                    <div class="field" id="newAvailabilityField">
+                                        <div class="field" id="newAvailabilityField">
                         <label for="participation">7. How actively can you participate? <span>*</span></label>
-                        <select id="participation" name="participation">
+                        <select id="participation" name="participation" required>
                             <option value="">Choose an option</option>
                             <option>Regularly</option>
                             <option>A few times a week</option>
                             <option>Mainly during events</option>
                             <option>My schedule varies</option>
                         </select>
+                        <div class="susu-select" data-select-for="participation">
+                            <button type="button" class="susu-select-trigger is-placeholder" aria-haspopup="listbox" aria-expanded="false">
+                                <span class="susu-select-label">Choose an option</span>
+                                <span class="susu-select-chevron" aria-hidden="true">▾</span>
+                            </button>
+                            <div class="susu-select-menu hidden" role="listbox"></div>
+                        </div>
                     </div>
 
-                    <div class="field hidden" id="existingAvailabilityField">
-                        <label for="availabilityChange">7. Has your availability changed? <span>*</span></label>
-                        <select id="availabilityChange" name="availabilityChange">
-                            <option value="">Choose an option</option>
-                            <option>No change</option>
-                            <option>More available</option>
-                            <option>Less available</option>
-                            <option>Temporarily unavailable</option>
-                        </select>
-                    </div>
+
 
                     <div class="field" id="experienceField">
                         <label for="priorExperience">8. Have you participated in a roleplay community or similar group before? <span>*</span></label>
-                        <select id="priorExperience" name="priorExperience">
+                        <select id="priorExperience" name="priorExperience"required>
                             <option value="">Choose an option</option>
                             <option>Yes</option>
                             <option>No</option>
                         </select>
+                        
+                                            <div class="susu-select" data-select-for="priorExperience">
+                            <button type="button" class="susu-select-trigger is-placeholder" aria-haspopup="listbox" aria-expanded="false">
+                                <span class="susu-select-label">Choose an option</span>
+                                <span class="susu-select-chevron" aria-hidden="true">▾</span>
+                            </button>
+                            <div class="susu-select-menu hidden" role="listbox"></div>
+                        </div>
+
                         <div class="conditional-box hidden" id="experienceDetailsBox">
                             <label for="experienceDetails">Tell us a little about your experience (optional).</label>
                             <textarea id="experienceDetails" name="experienceDetails" rows="3" maxlength="600" placeholder="Your previous experience..."></textarea>

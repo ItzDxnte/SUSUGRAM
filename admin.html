@@ -256,6 +256,29 @@
                     </div>
                     <button type="button" class="btn-primary" id="addDirectoryRoleBtn">Add Role to Directory</button>
                 </article>
+                
+                                <article class="panel-card">
+                    <div class="panel-head">
+                        <h2>Mark Group as Taken</h2>
+                    </div>
+                    <p class="panel-note">
+                        Mark a full group or section as occupied so the Directory hides its role list and shows the "Fully occupied" banner.
+                    </p>
+                    <div class="role-form-grid">
+                        <div class="field-group compact">
+                            <label for="takenGroupNameInput">Group / Section Name</label>
+                            <input id="takenGroupNameInput" type="text" placeholder="e.g. BTS, TWICE, SEVENTEEN...">
+                        </div>
+                    </div>
+                    <div class="action-row">
+                        <button type="button" class="btn-primary" id="markGroupTakenBtn">Mark Group as Taken</button>
+                    </div>
+                    <div class="history-box">
+                        <h3>Groups Marked as Taken</h3>
+                        <div id="takenGroupsList" class="stack-list"></div>
+                    </div>
+                </article>
+
 
                 <article class="panel-card">
                     <div class="panel-head">

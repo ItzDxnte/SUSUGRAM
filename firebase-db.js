@@ -45,6 +45,9 @@ const LOCAL_KEYS = {
   logs: "susu_admin_activity_logs_v1"
 };
 
+LOCAL_KEYS.takenGroups = "susu_directory_taken_groups_v1";
+
+
 let authReadyPromise = null;
 
 function ensureAnonAuth() {
@@ -304,6 +307,42 @@ async function deleteCloudDirectoryRole(roleId) {
   await deleteDoc(doc(db, "directoryRoles", roleId));
 }
 
+async function fetchCloudTakenGroups() {
+  await ensureAnonAuth();
+  const snap = await getDocs(collection(db, "directoryTakenGroups"));
+  const groups = [];
+  snap.forEach((d) => {
+    const data = d.data() || {};
+    const groupName = String(data.group || d.id || "").trim();
+    if (groupName) {
+      groups.push({ id: d.id, group: groupName, updatedAt: data.updatedAt || "" });
+    }
+  });
+  writeLocal(LOCAL_KEYS.takenGroups, groups);
+  return groups;
+}
+
+async function upsertCloudTakenGroup(groupName) {
+  await ensureAnonAuth();
+  const clean = String(groupName || "").trim();
+  if (!clean) return;
+  const docId = clean.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "group";
+  await setDoc(doc(db, "directoryTakenGroups", docId), {
+    id: docId,
+    group: clean,
+    updatedAt: new Date().toISOString()
+  });
+}
+
+async function deleteCloudTakenGroup(groupName) {
+  await ensureAnonAuth();
+  const clean = String(groupName || "").trim();
+  if (!clean) return;
+  const docId = clean.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "group";
+  await deleteDoc(doc(db, "directoryTakenGroups", docId));
+}
+
+
 // =====================================================
 // 5. LIKES & COMMENTS
 // =====================================================
@@ -403,6 +442,9 @@ window.SUSU_CLOUD = {
   fetchCloudDirectoryRoles,
   upsertCloudDirectoryRole,
   deleteCloudDirectoryRole,
+  fetchCloudTakenGroups,
+  upsertCloudTakenGroup,
+  deleteCloudTakenGroup,
   fetchCloudLikes,
   setCloudPostLikeCount,
   fetchCloudCommentsByPost,

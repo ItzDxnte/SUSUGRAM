@@ -15,6 +15,7 @@
 
     const PROFILE_STATS_KEY = "susu_profile_stats_v1";
     const DIRECTORY_ROLES_KEY = "susu_directory_roles_v1";
+    const TAKEN_GROUPS_KEY = "susu_directory_taken_groups_v1";
     const LIKES_KEY = "susugram_feed_likes_v1";
     const COMMENTS_KEY = "susugram_feed_comments_v1";
     const VISITS_KEY = "susu_site_visits_v1";
@@ -89,6 +90,7 @@
             cloud.fetchGlobalStats(),
             cloud.fetchCloudApplications(),
             cloud.fetchCloudDirectoryRoles(),
+                        cloud.fetchCloudTakenGroups ? cloud.fetchCloudTakenGroups() : Promise.resolve([]),
             cloud.fetchCloudLikes(),
             cloud.fetchAllCloudComments(),
             cloud.fetchCloudActivityLogs()
@@ -893,7 +895,93 @@
             card.appendChild(row);
             listEl.appendChild(card);
         });
+        
+                renderTakenGroupsList();
     }
+    
+        function getTakenGroups() {
+        const raw = readJSON(TAKEN_GROUPS_KEY, []);
+        if (!Array.isArray(raw)) return [];
+        return raw
+            .map((item) => (typeof item === "string" ? { group: item } : item))
+            .filter((item) => item && String(item.group || "").trim());
+    }
+
+    function saveTakenGroups(groups) {
+        writeJSON(TAKEN_GROUPS_KEY, groups);
+    }
+
+    function normalizeTakenGroupKey(name) {
+        return String(name || "").trim().toLowerCase().replace(/[^a-z0-9]+/g, "");
+    }
+
+    $("markGroupTakenBtn").addEventListener("click", () => {
+        const input = $("takenGroupNameInput");
+        const rawName = (input ? input.value : "").trim();
+        if (!rawName) return;
+
+        const targetKey = normalizeTakenGroupKey(rawName);
+        const current = getTakenGroups();
+        if (!current.some((g) => normalizeTakenGroupKey(g.group) === targetKey)) {
+            current.unshift({
+                id: "group-" + Date.now(),
+                group: rawName,
+                at: new Date().toISOString()
+            });
+            saveTakenGroups(current);
+        }
+
+        if (window.SUSU_CLOUD && window.SUSU_CLOUD.upsertCloudTakenGroup) {
+            window.SUSU_CLOUD.upsertCloudTakenGroup(rawName).catch(() => {});
+        }
+
+        addActivityLog("Group Marked Taken", `Marked group "${rawName}" as taken/full.`);
+        if (input) input.value = "";
+        renderTakenGroupsList();
+    });
+
+    function renderTakenGroupsList() {
+        const listEl = $("takenGroupsList");
+        if (!listEl) return;
+        const groups = getTakenGroups();
+        listEl.replaceChildren();
+
+        if (!groups.length) {
+            listEl.innerHTML = `<div class="item-card"><span class="item-meta">No groups marked as taken yet.</span></div>`;
+            return;
+        }
+
+        groups.forEach((item) => {
+            const card = document.createElement("div");
+            card.className = "item-card";
+            card.innerHTML = `
+                <div class="item-top">
+                    <span class="item-title">${escapeHtml(item.group)}</span>
+                    <span class="status-pill status-rejected">Taken / Full</span>
+                </div>
+            `;
+
+            const unmarkBtn = document.createElement("button");
+            unmarkBtn.type = "button";
+            unmarkBtn.className = "btn-chip";
+            unmarkBtn.textContent = "Reopen Group";
+            unmarkBtn.addEventListener("click", () => {
+                const updated = getTakenGroups().filter(
+                    (g) => normalizeTakenGroupKey(g.group) !== normalizeTakenGroupKey(item.group)
+                );
+                saveTakenGroups(updated);
+                if (window.SUSU_CLOUD && window.SUSU_CLOUD.deleteCloudTakenGroup) {
+                    window.SUSU_CLOUD.deleteCloudTakenGroup(item.group).catch(() => {});
+                }
+                addActivityLog("Group Reopened", `Removed "${item.group}" from taken groups.`);
+                renderTakenGroupsList();
+            });
+
+            card.appendChild(unmarkBtn);
+            listEl.appendChild(card);
+        });
+    }
+
 
     // =====================================================
     // 5. LIKES & COMMENTS MODERATION

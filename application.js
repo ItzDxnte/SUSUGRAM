@@ -54,6 +54,9 @@ function syncVicePrincipalAvailability() {
         select.value = "";
         clearConditional();
     }
+    
+        syncCustomSelects();
+
 
     if (noteEl) {
         if (isFull) {
@@ -281,6 +284,121 @@ function syncVicePrincipalAvailability() {
         $("placementStatus").textContent =
             "Confirm your placement to continue.";
     }
+    
+        const customSelectControllers = new Map();
+
+    function initCustomSelects() {
+        const wrappers = [...document.querySelectorAll(".susu-select[data-select-for]")];
+
+        wrappers.forEach((wrapper) => {
+            const selectId = wrapper.dataset.selectFor;
+            const selectEl = $(selectId);
+            const trigger = wrapper.querySelector(".susu-select-trigger");
+            const labelSpan = wrapper.querySelector(".susu-select-label");
+            const menu = wrapper.querySelector(".susu-select-menu");
+            if (!selectEl || !trigger || !labelSpan || !menu) return;
+
+            selectEl.classList.add("sr-only-select");
+            selectEl.tabIndex = -1;
+            selectEl.setAttribute("aria-hidden", "true");
+
+            function closeMenu() {
+                wrapper.classList.remove("open");
+                menu.classList.add("hidden");
+                trigger.setAttribute("aria-expanded", "false");
+            }
+
+            function openMenu() {
+                customSelectControllers.forEach((ctrl, id) => {
+                    if (id !== selectId) ctrl.close();
+                });
+                rebuildOptions();
+                wrapper.classList.add("open");
+                menu.classList.remove("hidden");
+                trigger.setAttribute("aria-expanded", "true");
+            }
+
+            function syncFromSelect() {
+                const selectedOpt = selectEl.selectedOptions[0] || selectEl.options[selectEl.selectedIndex];
+                const text = selectedOpt ? selectedOpt.textContent.trim() : "";
+                const hasValue = Boolean(selectEl.value);
+                labelSpan.textContent = text || "Choose an option";
+                trigger.classList.toggle("is-placeholder", !hasValue);
+                trigger.classList.toggle("invalid", selectEl.classList.contains("invalid"));
+                rebuildOptions();
+            }
+
+            function rebuildOptions() {
+                menu.replaceChildren();
+                [...selectEl.options].forEach((opt, idx) => {
+                    if (idx === 0 && opt.value === "") return;
+                    const optionBtn = document.createElement("button");
+                    optionBtn.type = "button";
+                    optionBtn.className = "susu-select-option";
+                    optionBtn.setAttribute("role", "option");
+                    optionBtn.disabled = Boolean(opt.disabled || opt.hidden);
+
+                    const isSelected = opt.value === selectEl.value;
+                    optionBtn.classList.toggle("is-selected", isSelected);
+                    optionBtn.setAttribute("aria-selected", String(isSelected));
+
+                    const optLabel = document.createElement("span");
+                    optLabel.textContent = opt.textContent;
+                    optionBtn.appendChild(optLabel);
+
+                    if (isSelected) {
+                        const check = document.createElement("span");
+                        check.className = "susu-select-check";
+                        check.setAttribute("aria-hidden", "true");
+                        check.textContent = "✓";
+                        optionBtn.appendChild(check);
+                    }
+
+                    optionBtn.addEventListener("click", () => {
+                        if (opt.disabled) return;
+                        selectEl.value = opt.value;
+                        selectEl.classList.remove("invalid");
+                        trigger.classList.remove("invalid");
+                        selectEl.dispatchEvent(new Event("change", { bubbles: true }));
+                        syncFromSelect();
+                        closeMenu();
+                        trigger.focus();
+                    });
+
+                    menu.appendChild(optionBtn);
+                });
+            }
+
+            trigger.addEventListener("click", () => {
+                if (wrapper.classList.contains("open")) {
+                    closeMenu();
+                } else {
+                    openMenu();
+                }
+            });
+
+            selectEl.addEventListener("change", syncFromSelect);
+            syncFromSelect();
+            customSelectControllers.set(selectId, { close: closeMenu, sync: syncFromSelect });
+        });
+
+        document.addEventListener("click", (e) => {
+            if (!e.target.closest(".susu-select")) {
+                customSelectControllers.forEach((ctrl) => ctrl.close());
+            }
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") {
+                customSelectControllers.forEach((ctrl) => ctrl.close());
+            }
+        });
+    }
+
+    function syncCustomSelects() {
+        customSelectControllers.forEach((ctrl) => ctrl.sync());
+    }
+
 
     function addConditionalField(labelText, id, placeholder, required = true) {
         const wrapper = document.createElement("div");
@@ -349,6 +467,96 @@ function syncVicePrincipalAvailability() {
                 <option value="Yes">Yes</option>
                 <option value="No">No</option>
             `;
+            
+                        select.classList.add("sr-only-select");
+            select.tabIndex = -1;
+            select.setAttribute("aria-hidden", "true");
+
+            const customWrap = document.createElement("div");
+            customWrap.className = "susu-select";
+
+            const trigger = document.createElement("button");
+            trigger.type = "button";
+            trigger.className = "susu-select-trigger is-placeholder";
+            trigger.setAttribute("aria-haspopup", "listbox");
+            trigger.setAttribute("aria-expanded", "false");
+
+            const triggerLabel = document.createElement("span");
+            triggerLabel.className = "susu-select-label";
+            triggerLabel.textContent = "Choose an option";
+
+            const chevron = document.createElement("span");
+            chevron.className = "susu-select-chevron";
+            chevron.setAttribute("aria-hidden", "true");
+            chevron.textContent = "▾";
+
+            trigger.append(triggerLabel, chevron);
+
+            const menu = document.createElement("div");
+            menu.className = "susu-select-menu hidden";
+            menu.setAttribute("role", "listbox");
+
+            function closeAssistantMenu() {
+                customWrap.classList.remove("open");
+                menu.classList.add("hidden");
+                trigger.setAttribute("aria-expanded", "false");
+            }
+
+            function rebuildAssistantOptions() {
+                menu.replaceChildren();
+                [...select.options].forEach((opt, idx) => {
+                    if (idx === 0 && opt.value === "") return;
+                    const optBtn = document.createElement("button");
+                    optBtn.type = "button";
+                    optBtn.className = "susu-select-option";
+                    optBtn.setAttribute("role", "option");
+
+                    const isSelected = opt.value === select.value;
+                    optBtn.classList.toggle("is-selected", isSelected);
+                    optBtn.setAttribute("aria-selected", String(isSelected));
+
+                    const span = document.createElement("span");
+                    span.textContent = opt.textContent;
+                    optBtn.appendChild(span);
+
+                    if (isSelected) {
+                        const check = document.createElement("span");
+                        check.className = "susu-select-check";
+                        check.setAttribute("aria-hidden", "true");
+                        check.textContent = "✓";
+                        optBtn.appendChild(check);
+                    }
+
+                    optBtn.addEventListener("click", () => {
+                        select.value = opt.value;
+                        triggerLabel.textContent = opt.textContent;
+                        trigger.classList.remove("is-placeholder");
+                        select.dispatchEvent(new Event("change", { bubbles: true }));
+                        rebuildAssistantOptions();
+                        closeAssistantMenu();
+                        trigger.focus();
+                    });
+
+                    menu.appendChild(optBtn);
+                });
+            }
+
+            trigger.addEventListener("click", () => {
+                const isOpen = customWrap.classList.contains("open");
+                if (isOpen) {
+                    closeAssistantMenu();
+                } else {
+                    rebuildAssistantOptions();
+                    customWrap.classList.add("open");
+                    menu.classList.remove("hidden");
+                    trigger.setAttribute("aria-expanded", "true");
+                }
+            });
+
+            rebuildAssistantOptions();
+            customWrap.append(trigger, menu);
+
+
 
             const subjectWrap = document.createElement("div");
             subjectWrap.className = "field hidden";
@@ -372,7 +580,7 @@ function syncVicePrincipalAvailability() {
 
             subjectLabel.htmlFor = first.id;
             subjectWrap.append(first, second);
-            wrapper.append(label, select);
+                        wrapper.append(label, select, customWrap);
             container.append(wrapper, subjectWrap);
 
             select.addEventListener("change", () => {
@@ -527,6 +735,8 @@ function syncVicePrincipalAvailability() {
 
             if (!control.checkValidity()) {
                 control.classList.add("invalid");
+                                const customTrigger = control.parentElement?.querySelector(".susu-select-trigger");
+                if (customTrigger) customTrigger.classList.add("invalid");
                 control.reportValidity();
                 control.focus();
                 $("formError").textContent =
@@ -628,7 +838,6 @@ function syncVicePrincipalAvailability() {
     alternativeRoles: "5. Alternative roles",
     placement: "6. Placement",
     participation: "7. Participation",
-    availabilityChange: "7. Availability change",
     priorExperience: "8. Previous community experience",
     experienceDetails: "8a. Experience details",
     adminThoughts: "8. Thoughts / suggestions for Administration"
@@ -663,7 +872,6 @@ function showReview() {
 
     Object.entries(questionLabels).forEach(([key, label]) => {
         if (key === "participation" && route === "existing") return;
-        if (key === "availabilityChange" && route === "new") return;
         if (key === "priorExperience" && route === "existing") return;
         if (key === "experienceDetails" && route === "existing") return;
         if (key === "adminThoughts" && route === "new") return;
@@ -811,7 +1019,6 @@ function showReview() {
     const ans = record.answers || {};
     Object.entries(questionLabels).forEach(([key, label]) => {
         if (key === "participation" && record.route === "existing") return;
-        if (key === "availabilityChange" && record.route === "new") return;
         if (key === "priorExperience" && record.route === "existing") return;
         if (key === "experienceDetails" && record.route === "existing") return;
         if (key === "adminThoughts" && record.route === "new") return;
@@ -896,6 +1103,9 @@ function showReview() {
         }
 
         restoreDraftValues();
+                initCustomSelects();
+        syncCustomSelects();
+
 
         // If the applicant arrived from the Directory, prefill their chosen character.
         // This is a front-end handoff only; availability will need backend validation later.
