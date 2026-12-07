@@ -12,7 +12,7 @@
   const availableGroups = [
     ["BTS", ["Jimin"]],
     ["BLACKPINK", ["Jisoo"]],
-    ["TWICE", ["Jihyo", "Sana", "Tzuyu"]],
+    ["TWICE", ["Jihyo", "Sana", "Chaeyoung", "Tzuyu"]],
     ["SEVENTEEN", ["Junhui", "Dino", "Woozi", "Minghao", "Mingyu", "Seungkwan", "Vernon"]],
     ["ITZY", ["Yeji", "Lia", "Ryujin", "Chaeryeong", "Yuna"]],
     ["STRAYKIDS", ["Bangchan", "Lee Know", "Changbin", "Han", "Felix"]],
@@ -45,7 +45,7 @@
   const fictionalTaken = ["Jeon Y/N (Male)", "Jules Ambrose", "Adam Carlsen", "Ava Chen", "Lucifer Morningstar", "Stella Alonso"];
   const soloistsTaken = ["Somi"];
   const thaiTaken = ["William", "Phuwin", "Khaotung" ];
-  const worldwideTaken = ["Song Kang", "Lee Jong Suk", "Bai Jing Ting", "Kelly Kim", "Wan Peng", "Park Hyung-Sik", "Engfa Waraha", "Zhang Jingyi", "Zhao Lusi", "Kim Jiwon", "Han So-Hee", "Park Hyun-Wook", "Esther Yu", "Bao Shang"];
+  const worldwideTaken = ["Song Kang", "Lee Jong Suk", "Bai Jing Ting", "Kelly Kim", "Wan Peng", "Engfa Waraha", "Zhang Jingyi", "Zhao Lusi", "Kim Jiwon", "Han So-Hee", "Park Hyun-Wook", "Esther Yu", "Bao Shang"];
   const categories = [
     ["Actor", "Actress", "Model", "Anime", "Musician", "Influencer", "YouTuber", "Sports Star", "Podcaster", "Streamer", "Aristocrat", "Novelist / Author", "Broadcaster / TV Host", "Others"]
   ];
