@@ -652,20 +652,26 @@ function syncVicePrincipalAvailability() {
         );
     });
 
-    function validatePhoneCountry() {
-        const value = $("countrySearch").value.trim();
-        const match = value.match(/^(.+?)\s+\+(\d{1,4})$/);
+        function validatePhoneCountry() {
+        const raw = $("countrySearch").value.trim();
+        const hasCountryAndCode = /^.+?\s+\+\d{1,4}$/.test(raw);
+        const hasCodeOnly = /^\+\d{1,4}$/.test(raw);
 
-        if (!match) {
+        if (!hasCountryAndCode && !hasCodeOnly) {
             $("countrySearch").setCustomValidity(
-                "Choose a country from the suggestions, including its calling code."
+                "Choose a country and calling code (for example, Brunei +673)."
             );
             return false;
+        }
+
+        if (hasCodeOnly) {
+            $("countrySearch").value = `Code ${raw}`;
         }
 
         $("countrySearch").setCustomValidity("");
         return true;
     }
+
 
     $("countrySearch").addEventListener("input", validatePhoneCountry);
 
