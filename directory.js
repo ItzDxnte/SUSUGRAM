@@ -11,18 +11,18 @@
 
   const availableGroups = [
     ["BTS", ["Jimin"]],
-    ["BLACKPINK", ["Rosé", "Jennie"]],
+    ["BLACKPINK", ["Jisoo"]],
     ["TWICE", ["Jihyo", "Sana", "Tzuyu"]],
-    ["SEVENTEEN", ["Jeonghan", "Junhui", "Woozi", "Minghao", "Mingyu", "Seungkwan", "Vernon"]],
-    ["ITZY", ["Yeji", "Ryujin", "Chaeryeong", "Yuna"]],
-    ["STRAYKIDS", ["Bangchan", "Lee Know", "Han", "Felix"]],
+    ["SEVENTEEN", ["Junhui", "Dino", "Woozi", "Minghao", "Mingyu", "Seungkwan", "Vernon"]],
+    ["ITZY", ["Yeji", "Lia", "Ryujin", "Chaeryeong", "Yuna"]],
+    ["STRAYKIDS", ["Bangchan", "Lee Know", "Changbin", "Han", "Felix"]],
     ["LE SSERAFIM", ["Sakura", "Yunjin", "Eunchae"]],
     ["NEW JEANS", ["Haerin", "Hanni"]],
     ["BABY MONSTER", ["Ruka", "Pharita", "Asa", "Ahyeon", "Chiquita"]],
     ["T×T", ["Taehyun"]],
     ["KATSEYE", ["Daniela", "Megan", "Yoonchae"]],
-    ["AESPA", ["Ning Ning", "Giselle"]],
-    ["ENHYPEN", ["Jake", "Ni-ki"]],
+    ["AESPA", ["Karina", "Ning Ning", "Giselle"]],
+    ["ENHYPEN", ["Jake", "Jungwon", "Ni-ki"]],
     ["ATEEZ", ["Hongjoong", "Jongho"]],
     ["IVE", ["Liz"]],
     ["RED VELVET", ["Seulgi", "Yeri", "Wendy"]],
@@ -37,17 +37,15 @@
     ["MOMOLAND", ["Nancy"]],
     ["NCT", ["Jisung", "Jaemin"]],
     ["I-DLE", ["Minnie"]],
-    ["P1HARMONY", ["Intak"]],
     ["EVERGLOW", ["Sihyeon"]],
-    ["MEOVV", ["Gawon Lee"]],
     ["XLOV", ["Wumuti"]],
     ["RIIZE", ["Wonbin"]]
   ];
 
   const fictionalTaken = ["Jeon Y/N (Male)", "Jules Ambrose", "Adam Carlsen", "Ava Chen", "Lucifer Morningstar", "Stella Alonso"];
   const soloistsTaken = ["Somi"];
-  const thaiTaken = ["William", "Phuwin", "Win Metawin"];
-  const worldwideTaken = ["Wang Yibo", "Song Kang", "Lee Jong Suk", "Bai Jing Ting", "Kim Sejeong", "Kelly Kim", "Cheng Yu", "Kim Soo Hyun", "Gabriel Guevara", "Wan Peng", "Kim You-Jung", "Park Hyung-Sik", "Engfa Waraha", "Zhang Jingyi", "Zhao Lusi", "Kim Jiwon", "Han So-Hee", "Park Hyun-Wook", "Esther Yu", "Bao Shang"];
+  const thaiTaken = ["William", "Phuwin", "Khaotung" ];
+  const worldwideTaken = ["Song Kang", "Lee Jong Suk", "Bai Jing Ting", "Kelly Kim", "Wan Peng", "Park Hyung-Sik", "Engfa Waraha", "Zhang Jingyi", "Zhao Lusi", "Kim Jiwon", "Han So-Hee", "Park Hyun-Wook", "Esther Yu", "Bao Shang"];
   const categories = [
     ["Actor", "Actress", "Model", "Anime", "Musician", "Influencer", "YouTuber", "Sports Star", "Podcaster", "Streamer", "Aristocrat", "Novelist / Author", "Broadcaster / TV Host", "Others"]
   ];
