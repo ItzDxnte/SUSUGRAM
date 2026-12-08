@@ -105,14 +105,14 @@
         }
     }
 
-    function showAdminShell() {
-        $("authGate").hidden = true;
-        $("decoyOverlay").hidden = true;
-        $("adminShell").hidden = false;
-        recordVisitOnce();
-        renderAllAdmin();
-        syncAllFromCloud();
-    }
+      function showAdminShell() {
+      $("authGate").hidden = true;
+      $("decoyOverlay").hidden = true;
+      $("adminShell").hidden = false;
+      renderAllAdmin();
+      syncAllFromCloud();
+  }
+
 
 
     $("exitToFeedBtn").addEventListener("click", () => {
@@ -212,8 +212,10 @@
             list.unshift({
                 id: single.reference,
                 reference: single.reference,
-                rpName: single.answers?.preferredName || "Applicant",
-                role: single.answers?.intendedRole || "Not specified",
+                                rpName: (single.answers?.preferredName || "").trim() || "Applicant",
+                role: (single.answers?.intendedRole || "").trim()
+                    || (single.answers?.alternativeRoles || "").trim()
+                    || (single.answers?.placement === "Student" ? "Student" : "Not specified"),
                 placement: single.answers?.placement || "Student",
                 whatsapp: single.answers?.phoneNumber || "",
                 status: "pending",
@@ -466,7 +468,7 @@
         $("applicationDetailCard").hidden = true;
     });
     
-        const APPLICATION_FIELD_LABELS = {
+            const APPLICATION_FIELD_LABELS = {
         route: "Application Route",
         preferredName: "1. Preferred Name",
         countrySearch: "2a. Country & Calling Code",
@@ -475,12 +477,11 @@
         intendedRole: "4. Current / Intended Role",
         alternativeRoles: "5. Alternative Roles",
         placement: "6. Placement",
-        participation: "7. Participation Level",
-        availabilityChange: "7. Availability Change",
-        priorExperience: "8. Prior RP / Community Experience",
-        experienceDetails: "8a. Experience Details",
-        adminThoughts: "8. Thoughts / Suggestions for Administration"
+        participation: "7. Participation",
+        priorExperience: "8. Previous community experience",
+        experienceDetails: "8a. Experience details"
     };
+
 
     const CONDITIONAL_FIELD_LABELS = {
         subjectOne: "Professor · Preferred Subject 1",

@@ -191,8 +191,8 @@ function syncVicePrincipalAvailability() {
 
             $("motivationLabel").textContent =
                 "3. What has kept you connected to Seoul University? *";
-            $("intendedRole").placeholder = "Your current role / character";
-            $("intendedRole").removeAttribute("required");
+                $("intendedRole").placeholder = "Your current role / character";
+            $("intendedRole").required = true;
             $("currentRoleField").querySelector("label").textContent =
                 "4. What is your current role at Seoul University? *";
 
@@ -201,14 +201,14 @@ function syncVicePrincipalAvailability() {
             $("alternativeRoles").placeholder =
                 "Optional — list alternatives if you'd like a change.";
 
-            $("newAvailabilityField").classList.add("hidden");
-            $("existingAvailabilityField").classList.remove("hidden");
-            $("experienceField").classList.add("hidden");
-            $("existingThoughtsField").classList.remove("hidden");
+            $("newAvailabilityField").classList.remove("hidden");
+            $("existingAvailabilityField").classList.add("hidden");
+            $("experienceField").classList.remove("hidden");
+            $("existingThoughtsField").classList.add("hidden");
 
-            $("participation").required = false;
-            $("availabilityChange").required = true;
-            $("priorExperience").required = false;
+            $("participation").required = true;
+            $("priorExperience").required = true;
+
         } else {
             setText("guideTitle", "Your journey begins here.");
             setText(
@@ -645,46 +645,58 @@ function syncVicePrincipalAvailability() {
         saveDraft();
     });
 
-    $("priorExperience").addEventListener("change", () => {
-        $("experienceDetailsBox").classList.toggle(
-            "hidden",
-            $("priorExperience").value !== "Yes"
-        );
-    });
+      $("priorExperience").addEventListener("change", () => {
+      $("experienceDetailsBox").classList.toggle(
+          "hidden",
+          $("priorExperience").value !== "Yes"
+      );
+  });
 
-        function validatePhoneCountry() {
-        const raw = $("countrySearch").value.trim();
-        const hasCountryAndCode = /^.+?\s+\+\d{1,4}$/.test(raw);
-        const hasCodeOnly = /^\+\d{1,4}$/.test(raw);
+  function validatePhoneCountry() {
+      const raw = $("countrySearch").value.trim();
+      const hasCountryAndCode = /^.+?\s+\+\d{1,4}$/.test(raw);
+      const hasCodeOnly = /^\+\d{1,4}$/.test(raw);
 
-        if (!hasCountryAndCode && !hasCodeOnly) {
-            $("countrySearch").setCustomValidity(
-                "Choose a country and calling code (for example, Brunei +673)."
-            );
-            return false;
-        }
+      if (!hasCountryAndCode && !hasCodeOnly) {
+          $("countrySearch").setCustomValidity(
+              "Choose a country and calling code (for example, Brunei +673)."
+          );
+          return false;
+      }
 
-        if (hasCodeOnly) {
-            $("countrySearch").value = `Code ${raw}`;
-        }
+      if (hasCodeOnly) {
+          $("countrySearch").value = `Code ${raw}`;
+      }
 
-        $("countrySearch").setCustomValidity("");
-        return true;
-    }
+      $("countrySearch").setCustomValidity("");
+      return true;
+  }
 
+  $("countrySearch").addEventListener("input", validatePhoneCountry);
+
+
+    
 
     $("countrySearch").addEventListener("input", validatePhoneCountry);
 
-    function validateCurrentSection() {
+        function validateCurrentSection() {
         const section = sections[sectionIndex];
         const controls = [...section.querySelectorAll(
             "input, textarea, select"
         )].filter((control) => {
             if (control.type === "checkbox") return false;
-            if (control.closest(".hidden")) return false;
+            if (control.closest(".conditional-box.hidden") || control.closest(".field.hidden")) return false;
             if (control.disabled) return false;
             return control.required;
         });
+
+        if (sectionIndex === 0 && !validatePhoneCountry()) {
+            $("countrySearch").classList.add("invalid");
+            $("formError").textContent =
+                "Please select a country with a valid calling code.";
+            $("countrySearch").focus();
+            return false;
+        }
 
         if (sectionIndex === 1) {
             if (!placementConfirmed ||
@@ -694,10 +706,10 @@ function syncVicePrincipalAvailability() {
                 return false;
             }
 
-            if (route === "new" && !$("intendedRole").value.trim()) {
+            if (!$("intendedRole").value.trim()) {
                 $("intendedRole").classList.add("invalid");
                 $("formError").textContent =
-                    "Please enter the role or character you're applying for.";
+                    "Please enter your role or character before continuing.";
                 $("intendedRole").focus();
                 return false;
             }
@@ -728,25 +740,42 @@ function syncVicePrincipalAvailability() {
             }
         }
 
-        if (sectionIndex === 0 && !validatePhoneCountry()) {
-            $("countrySearch").classList.add("invalid");
-            $("formError").textContent =
-                "Please select a country with a valid calling code.";
-            $("countrySearch").focus();
-            return false;
+        if (sectionIndex === 2) {
+            if (!$("participation").value.trim()) {
+                const pTrigger = $("participation").parentElement?.querySelector(".susu-select-trigger");
+                if (pTrigger) pTrigger.classList.add("invalid");
+                $("formError").textContent =
+                    "Please choose how actively you can participate.";
+                return false;
+            }
+
+            if (!$("priorExperience").value.trim()) {
+                const eTrigger = $("priorExperience").parentElement?.querySelector(".susu-select-trigger");
+                if (eTrigger) eTrigger.classList.add("invalid");
+                $("formError").textContent =
+                    "Please choose whether you have prior roleplay or community experience.";
+                return false;
+            }
         }
 
         for (const control of controls) {
             control.classList.remove("invalid");
+            const customTrigger = control.parentElement?.querySelector(".susu-select-trigger");
+            if (customTrigger) customTrigger.classList.remove("invalid");
 
-            if (!control.checkValidity()) {
+            const isTextLike = control.tagName === "INPUT" || control.tagName === "TEXTAREA";
+            const trimmedEmpty = isTextLike && control.value.trim() === "";
+
+            if (!control.checkValidity() || trimmedEmpty) {
+                if (trimmedEmpty) {
+                    control.value = "";
+                }
                 control.classList.add("invalid");
-                                const customTrigger = control.parentElement?.querySelector(".susu-select-trigger");
                 if (customTrigger) customTrigger.classList.add("invalid");
                 control.reportValidity();
                 control.focus();
                 $("formError").textContent =
-                    "Please complete the required fields before continuing.";
+                    "Please complete all required fields without leaving blanks or spaces.";
                 return false;
             }
         }
@@ -754,6 +783,7 @@ function syncVicePrincipalAvailability() {
         $("formError").textContent = "";
         return true;
     }
+
 
     function updateSection() {
         sections.forEach((section, index) => {
@@ -845,8 +875,7 @@ function syncVicePrincipalAvailability() {
     placement: "6. Placement",
     participation: "7. Participation",
     priorExperience: "8. Previous community experience",
-    experienceDetails: "8a. Experience details",
-    adminThoughts: "8. Thoughts / suggestions for Administration"
+    experienceDetails: "8a. Experience details"
 };
 
 const conditionalLabels = {
@@ -946,8 +975,10 @@ function showReview() {
             const summaryEntry = {
                 id: record.reference,
                 reference: record.reference,
-                rpName: record.answers?.preferredName || "Applicant",
-                role: record.answers?.intendedRole || "Not specified",
+                                rpName: (record.answers?.preferredName || "").trim() || "Applicant",
+                role: (record.answers?.intendedRole || "").trim()
+                    || (record.answers?.alternativeRoles || "").trim()
+                    || (record.answers?.placement === "Student" ? "Student" : "Not specified"),
                 placement: record.answers?.placement || "Student",
                 whatsapp: record.answers?.phoneNumber || "",
                 status: "pending",

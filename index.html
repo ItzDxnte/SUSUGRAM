@@ -449,8 +449,29 @@
 
 
 
+<script type="module" src="firebase-db.js"></script>
+<script type="module">
+  function triggerIndexVisitCount() {
+    if (window.SUSU_CLOUD && typeof window.SUSU_CLOUD.recordCloudVisit === "function") {
+      window.SUSU_CLOUD.recordCloudVisit().catch(() => {});
+      return true;
+    }
+    return false;
+  }
+
+  if (!triggerIndexVisitCount()) {
+    let attempts = 0;
+    const timer = setInterval(() => {
+      attempts++;
+      if (triggerIndexVisitCount() || attempts >= 30) {
+        clearInterval(timer);
+      }
+    }, 150);
+  }
+</script>
 <script src="script.js"></script>
 
 </body>
+
 
 </html>
