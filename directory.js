@@ -12,7 +12,7 @@
   const availableGroups = [
     ["BTS", ["Jimin"]],
     ["BLACKPINK", ["Jisoo"]],
-    ["TWICE", ["Jihyo", "Sana", "Chaeyoung", "Tzuyu"]],
+    ["TWICE", ["Jihyo", "Chaeyoung", "Tzuyu"]],
     ["SEVENTEEN", ["Junhui", "Dino", "Woozi", "Minghao", "Mingyu", "Seungkwan", "Vernon"]],
     ["ITZY", ["Yeji", "Lia", "Ryujin", "Chaeryeong", "Yuna"]],
     ["STRAYKIDS", ["Bangchan", "Lee Know", "Changbin", "Han", "Felix"]],
@@ -44,11 +44,13 @@
 
   const fictionalTaken = ["Jeon Y/N (Male)", "Jules Ambrose", "Adam Carlsen", "Ava Chen", "Lucifer Morningstar", "Stella Alonso"];
   const soloistsTaken = ["Somi"];
-  const thaiTaken = ["William", "Phuwin", "Khaotung" ];
-  const worldwideTaken = ["Song Kang", "Lee Jong Suk", "Bai Jing Ting", "Kelly Kim", "Wan Peng", "Engfa Waraha", "Zhang Jingyi", "Zhao Lusi", "Kim Jiwon", "Han So-Hee", "Park Hyun-Wook", "Esther Yu", "Bao Shang"];
+  const thaiTaken = ["William", "Phuwin", "Khaotung"];
+  const worldwideTaken = ["Song Kang", "Lee Jong Suk", "Bai Jing Ting", "Kelly Kim", "Wan Peng", "Engfa Waraha", "Zhang Jingyi", "Zhao Lusi", "Kim Jiwon", "Han So-Hee", "Park Hyun-Wook", "Bao Shang"];
   const categories = [
     ["Actor", "Actress", "Model", "Anime", "Musician", "Influencer", "YouTuber", "Sports Star", "Podcaster", "Streamer", "Aristocrat", "Novelist / Author", "Broadcaster / TV Host", "Others"]
   ];
+
+  const ENDLESS_KINDS = new Set(["fictional", "soloists", "thai", "worldwide"]);
 
   let activeFilter = "all";
   let pendingSelection = null;
@@ -64,6 +66,26 @@
     return value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   }
 
+  function formatOpenCount(count) {
+    return `${count} ${count === 1 ? "role" : "roles"}`;
+  }
+
+  function refreshCardCount(card) {
+    if (!card) return;
+    const countBadge = card.querySelector(".card-count");
+    const roleList = card.querySelector(".role-list");
+    if (!countBadge || !roleList) return;
+
+    if (ENDLESS_KINDS.has(card.dataset.kind)) {
+      const takenCount = roleList.querySelectorAll(".role-option.taken").length;
+      countBadge.textContent = `${takenCount} taken`;
+      return;
+    }
+
+    const openCount = roleList.querySelectorAll(".role-option[data-role]").length;
+    countBadge.textContent = formatOpenCount(openCount);
+  }
+
   function cardShell({id, title, subtitle, count, kind, classes = ""}, inner) {
     return `<article class="role-card ${classes}" data-card-id="${escapeHTML(id)}" data-kind="${escapeHTML(kind)}" data-title="${escapeHTML(title)}">
       <header class="card-heading">
@@ -77,12 +99,17 @@
     const id = "available-" + slugify(group);
     const roles = names.map((name) => `<button class="role-option" type="button" data-role="${escapeHTML(name)}" data-group="${escapeHTML(group)}" aria-pressed="false">
       <span class="role-marker" aria-hidden="true"></span><span>${escapeHTML(name)}</span></button>`).join("");
-    return cardShell({id, title:group, subtitle:"Available roles", count:`${names.length} ${names.length === 1 ? "role" : "roles"}`, kind:"kpop"}, `<div class="role-list">${roles}</div><p class="card-footnote">Select a character to reveal the application option.</p><button class="card-apply" type="button" data-apply-card="${id}">Apply <span aria-hidden="true">→</span></button>`);
+    return cardShell({id, title:group, subtitle:"Available roles", count:formatOpenCount(names.length), kind:"kpop"}, `<div class="role-list">${roles}</div><p class="card-footnote">Select a character to reveal the application option.</p><button class="card-apply" type="button" data-apply-card="${id}">Apply <span aria-hidden="true">→</span></button>`);
   }
 
-  function occupiedCard({id, title, subtitle, kind, taken, inputLabel, placeholder, note, groupValue}) {
-    const list = taken.map((name) => `<div class="role-option taken" aria-disabled="true"><span class="role-marker" aria-hidden="true"></span><span>${escapeHTML(name)}</span><span class="taken-label">Taken</span></div>`).join("");
-    return cardShell({id, title, subtitle, count:`${taken.length} taken`, kind}, `<div class="role-list">${list}</div>
+  function occupiedCard({id, title, subtitle, kind, taken = [], inputLabel, placeholder, note}) {
+    const showTakenRows = ENDLESS_KINDS.has(kind) && taken.length > 0;
+    const list = showTakenRows
+      ? taken.map((name) => `<div class="role-option taken" aria-disabled="true"><span class="role-marker" aria-hidden="true"></span><span>${escapeHTML(name)}</span><span class="taken-label">Taken</span></div>`).join("")
+      : "";
+    const count = showTakenRows ? `${taken.length} taken` : "";
+
+    return cardShell({id, title, subtitle, count, kind}, `<div class="role-list">${list}</div>
       <div class="card-note"><span aria-hidden="true">i</span><span><strong>A note from Administration</strong><br>${escapeHTML(note || "The names above are already occupied. You may enter another character from this category that isn't listed as taken.")}</span></div>
       <div class="custom-fields">
         <div class="field"><label for="${id}-entry">${escapeHTML(inputLabel || "Enter another character's name")}</label><input id="${id}-entry" data-custom-name="${id}" type="text" maxlength="100" placeholder="${escapeHTML(placeholder || "Type character name...")}" autocomplete="off"></div>
@@ -120,13 +147,13 @@
     const pieces = [];
     pieces.push(fullyOccupiedCard());
     availableGroups.forEach(([group,names]) => pieces.push(availableGroupCard(group,names)));
-    partialGroups.forEach(([group,taken]) => pieces.push(occupiedCard({
-      id:"partial-"+slugify(group), title:group, subtitle:"Some roles occupied", kind:"kpop", taken,
+    partialGroups.forEach(([group]) => pieces.push(occupiedCard({
+      id:"partial-"+slugify(group), title:group, subtitle:"Available roles", kind:"kpop", taken:[],
       inputLabel:"Enter another character's name", placeholder:"Character name...",
-      note:"The characters listed above are already occupied. You may enter another character from this group that isn't marked as taken."
+      note:"Occupied characters are hidden from this list. You may enter another character from this group who isn't taken."
     })));
     pieces.push(occupiedCard({id:"fictional-taken", title:"FICTIONAL CHARACTERS", subtitle:"Some roles occupied", kind:"fictional", taken:fictionalTaken, inputLabel:"Enter another fictional character", placeholder:"Character name...", note:"The characters listed above are already occupied. You may enter another fictional character that isn't marked as taken."}));
-    pieces.push(occupiedCard({id:"soloists-taken", title:"K-SOLOISTS", subtitle:"Some roles occupied", kind:"soloists", taken:soloistsTaken, inputLabel:"Enter another soloist", placeholder:"Soloist name...", note:"The artist listed above is already occupied. You may enter another K-soloist who isn't marked as taken."}));
+    pieces.push(occupiedCard({id:"soloists-taken", title:"K-SOLOISTS", subtitle:"Some roles occupied", kind:"soloists", taken:soloistsTaken, inputLabel:"Enter another soloist", placeholder:"Soloist name...", note:"The artist listed above are already occupied. You may enter another K-soloist who isn't marked as taken."}));
     pieces.push(occupiedCard({id:"thai-taken", title:"THAI CELEBRITIES", subtitle:"Some roles occupied", kind:"thai", taken:thaiTaken, inputLabel:"Enter another Thai celebrity", placeholder:"Celebrity name...", note:"The names listed above are already occupied. You may enter another Thai celebrity who isn't marked as taken."}));
     pieces.push(occupiedCard({id:"worldwide-taken", title:"WORLDWIDE CELEBRITIES", subtitle:"Some roles occupied", kind:"worldwide", taken:worldwideTaken, inputLabel:"Enter another worldwide personality", placeholder:"Personality name...", note:"The names listed above are already occupied. You may enter another worldwide personality who isn't marked as taken."}));
     pieces.push(customGroupCard());
@@ -170,10 +197,6 @@
     filterToggle.setAttribute("aria-expanded", "false");
     filterMenu.classList.add("hidden");
     updateResults();
-  }
-
-  function fieldHasValue(id) {
-    return Boolean($(id) && $(id).value.trim());
   }
 
   function customSelection(cardId) {
@@ -243,8 +266,6 @@
     window.location.href = "application.html";
   }
 
-  
-  // One active selection across the entire Directory
   function clearRoleSelections() {
     cardsHost.querySelectorAll(".role-option[data-role]").forEach((button) => {
       button.classList.remove("selected");
@@ -264,7 +285,6 @@
     const roleButton = event.target.closest(".role-option[data-role]");
 
     if (roleButton) {
-      // Clear the previous selection, even if it was in another card.
       clearRoleSelections();
 
       const card = roleButton.closest(".role-card");
@@ -305,7 +325,6 @@
     if (selection) openModal(selection);
   });
 
-
   cardsHost.addEventListener("input", validateCustomButtons);
   cardsHost.addEventListener("change", (event) => {
     if (event.target.id === "worldwideCategory") {
@@ -343,14 +362,14 @@
     }
   });
 
-      function normalizeGroupKey(str) {
+  function normalizeGroupKey(str) {
     return String(str || "")
       .trim()
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, "");
   }
-  
-    function markCardAsFullyOccupied(card) {
+
+  function markCardAsFullyOccupied(card) {
     if (!card) return;
     const cardTitle = card.dataset.title || "Group";
     card.classList.add("full-occupied");
@@ -393,11 +412,9 @@
     });
   }
 
-
   function applyCloudDirectoryRoles(cloudRoles) {
     if (!Array.isArray(cloudRoles) || !cardsHost) return;
 
-    // Rebuild base cards first so live toggles/removals stay completely clean
     buildCards();
 
     const newSectionsMap = new Map();
@@ -417,15 +434,15 @@
       if (matchedCard) {
         const cardTitle = matchedCard.dataset.title;
         const cardId = matchedCard.dataset.cardId;
+        const isEndlessCard = ENDLESS_KINDS.has(matchedCard.dataset.kind);
 
-        // Special case: CORTIS starts as "Fully occupied" banner
         if (matchedCard.classList.contains("full-occupied")) {
           if (!isTaken) {
             matchedCard.classList.remove("full-occupied");
             matchedCard.innerHTML = `
               <header class="card-heading">
                 <div><h2>${escapeHTML(cardTitle)}</h2><p class="card-subtitle">Available roles</p></div>
-                <span class="card-count">1 role</span>
+                <span class="card-count">${escapeHTML(formatOpenCount(1))}</span>
               </header>
               <div class="card-divider"></div>
               <div class="role-list">
@@ -443,7 +460,7 @@
         const roleList = matchedCard.querySelector(".role-list");
         if (!roleList) return;
 
-        // Remove any existing item with the same character name so status updates cleanly
+        // Remove any existing item with the same character name first
         [...roleList.querySelectorAll(".role-option")].forEach((el) => {
           const labelSpan = el.querySelector("span:nth-child(2)");
           if (labelSpan && labelSpan.textContent.trim().toLowerCase() === roleName.toLowerCase()) {
@@ -451,33 +468,31 @@
           }
         });
 
-        if (isTaken) {
-          roleList.insertAdjacentHTML(
-            "beforeend",
-            `<div class="role-option taken" aria-disabled="true"><span class="role-marker" aria-hidden="true"></span><span>${escapeHTML(roleName)}</span><span class="taken-label">Taken</span></div>`
-          );
-        } else {
-          roleList.insertAdjacentHTML(
-            "beforeend",
-            `<button class="role-option" type="button" data-role="${escapeHTML(roleName)}" data-group="${escapeHTML(cardTitle)}" aria-pressed="false"><span class="role-marker" aria-hidden="true"></span><span>${escapeHTML(roleName)}</span></button>`
-          );
-        }
-
-        // Update badge count on the card
-        const countBadge = matchedCard.querySelector(".card-count");
-        if (countBadge) {
-          const selectableCount = roleList.querySelectorAll(".role-option[data-role]").length;
-          const takenCount = roleList.querySelectorAll(".role-option.taken").length;
-          if (selectableCount > 0 && takenCount === 0) {
-            countBadge.textContent = `${selectableCount} ${selectableCount === 1 ? "role" : "roles"}`;
-          } else if (takenCount > 0 && selectableCount === 0) {
-            countBadge.textContent = `${takenCount} taken`;
+        if (isEndlessCard) {
+          // Endless categories (Fictional, K-Soloists, Thai, Worldwide) display Taken rows
+          if (isTaken) {
+            roleList.insertAdjacentHTML(
+              "beforeend",
+              `<div class="role-option taken" aria-disabled="true"><span class="role-marker" aria-hidden="true"></span><span>${escapeHTML(roleName)}</span><span class="taken-label">Taken</span></div>`
+            );
           } else {
-            countBadge.textContent = `${selectableCount} open · ${takenCount} taken`;
+            roleList.insertAdjacentHTML(
+              "beforeend",
+              `<button class="role-option" type="button" data-role="${escapeHTML(roleName)}" data-group="${escapeHTML(cardTitle)}" aria-pressed="false"><span class="role-marker" aria-hidden="true"></span><span>${escapeHTML(roleName)}</span></button>`
+            );
+          }
+        } else {
+          // K-Pop groups hide taken roles and show them again if marked vacant
+          if (!isTaken) {
+            roleList.insertAdjacentHTML(
+              "beforeend",
+              `<button class="role-option" type="button" data-role="${escapeHTML(roleName)}" data-group="${escapeHTML(cardTitle)}" aria-pressed="false"><span class="role-marker" aria-hidden="true"></span><span>${escapeHTML(roleName)}</span></button>`
+            );
           }
         }
+
+        refreshCardCount(matchedCard);
       } else {
-        // Group / "From" does not exist yet -> group into a new section card
         if (!newSectionsMap.has(targetKey)) {
           newSectionsMap.set(targetKey, {
             title: rawFrom.toUpperCase(),
@@ -485,29 +500,24 @@
             items: []
           });
         }
-        newSectionsMap.get(targetKey).items.push({ name: roleName, isTaken });
+        if (!isTaken) {
+          newSectionsMap.get(targetKey).items.push(roleName);
+        }
       }
     });
 
-    // Render any brand-new "From" sections created from Admin
     newSectionsMap.forEach((section, key) => {
       const cardId = "custom-section-" + key;
       const itemsHtml = section.items
-        .map((item) => {
-          if (item.isTaken) {
-            return `<div class="role-option taken" aria-disabled="true"><span class="role-marker" aria-hidden="true"></span><span>${escapeHTML(item.name)}</span><span class="taken-label">Taken</span></div>`;
-          }
-          return `<button class="role-option" type="button" data-role="${escapeHTML(item.name)}" data-group="${escapeHTML(section.rawGroup)}" aria-pressed="false"><span class="role-marker" aria-hidden="true"></span><span>${escapeHTML(item.name)}</span></button>`;
-        })
+        .map((name) => `<button class="role-option" type="button" data-role="${escapeHTML(name)}" data-group="${escapeHTML(section.rawGroup)}" aria-pressed="false"><span class="role-marker" aria-hidden="true"></span><span>${escapeHTML(name)}</span></button>`)
         .join("");
 
-      const openCount = section.items.filter((i) => !i.isTaken).length;
       const newCardHtml = cardShell(
         {
           id: cardId,
           title: section.title,
-          subtitle: openCount > 0 ? "Available roles" : "Occupied records",
-          count: `${section.items.length} ${section.items.length === 1 ? "role" : "roles"}`,
+          subtitle: "Available roles",
+          count: formatOpenCount(section.items.length),
           kind: "kpop"
         },
         `<div class="role-list">${itemsHtml}</div><p class="card-footnote">Select an available character to reveal the application option.</p><button class="card-apply" type="button" data-apply-card="${escapeHTML(cardId)}">Apply <span aria-hidden="true">→</span></button>`
@@ -517,10 +527,8 @@
     });
 
     updateResults();
-        applyTakenGroupsToDirectory();
-
+    applyTakenGroupsToDirectory();
   }
-
 
   buildCards();
   updateResults();
@@ -541,8 +549,8 @@
       })
       .catch(() => {});
   }
-  
-    try {
+
+  try {
     const cachedTaken = JSON.parse(localStorage.getItem("susu_directory_taken_groups_v1") || "null");
     if (Array.isArray(cachedTaken) && cachedTaken.length) {
       applyTakenGroupsToDirectory();
